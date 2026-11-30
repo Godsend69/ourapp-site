@@ -1,4 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="32" cy="32" r="30" fill="#4F8EF7" stroke="#222" stroke-width="4"/>
-  <text x="50%" y="54%" text-anchor="middle" fill="#fff" font-size="32" font-family="Arial, sans-serif" dy=".3em">G</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1220"/><circle cx="32" cy="32" r="21" fill="none" stroke="url(#og)" stroke-width="5"/><path d="M24 39 L32 22 L41 37 Z" fill="none" stroke="#93c5fd" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="22" r="4.6" fill="#fbbf24"/><circle cx="24" cy="39" r="4.6" fill="#60a5fa"/><circle cx="41" cy="37" r="4.6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/></svg>

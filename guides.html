@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides | OurApp</title>
+<meta name="description" content="Plain guides to the best practices on our site: passwords, two-factor, backups, monitoring, deployments, logs, free software and responsible AI.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070f;color:#e6ecf7;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 18px 110px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:26px;font-size:15px}
+nav.top a{color:#93c5fd;text-decoration:none} nav.top a:hover{text-decoration:underline}
+nav.top .brand{font-weight:800;color:#fff;font-size:20px;margin-right:8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 8px;background:linear-gradient(90deg,#93c5fd,#60a5fa 45%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b8c3d9;margin:0 0 22px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.toc a{padding:6px 12px;border-radius:999px;background:rgba(15,25,48,.9);border:1px solid rgba(96,165,250,.35);color:#cfe1ff;text-decoration:none;font-size:14px}
+section.group{margin:30px 0}
+section.group>h2{font-size:24px;margin:0 0 12px;color:#fde68a}
+.card{scroll-margin-top:20px;background:linear-gradient(135deg,rgba(22,30,52,.92),rgba(10,14,28,.92));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(147,197,253,.22);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 6px;font-size:19px;color:#fff}
+.card p{margin:6px 0;color:#d5def0}
+.card ul{margin:6px 0 0;padding-left:22px;color:#d5def0}
+.card:target{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.45),0 10px 30px rgba(0,0,0,.35)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;margin-bottom:4px}
+.note{margin-top:30px;padding:14px 16px;border-radius:14px;background:rgba(40,32,10,.92);border:1px solid rgba(251,191,36,.35);color:#f3e7c2;font-size:15px}
+footer{margin-top:34px;color:#8a96ad;font-size:14px;text-align:center}
+@media (max-width:640px){.wrap{padding:26px 12px 110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="index.html">OurApp</a><a href="dashboard.html">Dashboard</a><a href="features.html">Features</a><a href="best-practices.html">Best Practices</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="earth-observation.html">Earth Observation</a><a href="inspirations.html">Inspirations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+<h1>Guides</h1>
+<p class="lead">The practices we recommend on our Best Practices page, explained in plain words.</p>
+<div class="toc"><a href="#security">Security</a><a href="#performance">Performance and operations</a><a href="#freebies">Free software and giveaways, safely</a><a href="#ai">Responsible AI</a></div>
+<section class="group" id="security"><h2>Security</h2><article class="card" id="passwords"><div class="tag">Security</div><h3>Use strong, unique passwords</h3><p>One leaked password should never open your other accounts.</p><ul><li>Use a different password for every account.</li><li>Use long passphrases of several random words. Length beats symbols.</li><li>Let a password manager remember them for you.</li><li>Change a password at once if a service tells you it was breached.</li></ul></article><article class="card" id="two-factor"><div class="tag">Security</div><h3>Enable two-factor authentication</h3><p>A second step at login means a stolen password alone is not enough.</p><ul><li>Prefer an authenticator app or a hardware key over SMS codes.</li><li>Save the recovery codes somewhere safe and offline.</li><li>Turn it on first for email, banking and anything that can reset other accounts.</li></ul></article><article class="card" id="backups"><div class="tag">Security</div><h3>Back up your data regularly</h3><p>A backup you have never restored is only a hope.</p><ul><li>Follow 3-2-1: three copies, on two kinds of storage, one kept off-site.</li><li>Automate it so it happens without you.</li><li>Test a restore from time to time.</li></ul></article></section><section class="group" id="performance"><h2>Performance and operations</h2><article class="card" id="monitor-usage"><div class="tag">Performance</div><h3>Monitor usage and optimise from real data</h3><p>Measure first, then improve what the numbers show, not what you guess.</p><ul><li>Track response times, errors and resource use.</li><li>Set alerts on the few numbers that matter most.</li><li>Change one thing at a time and measure again.</li></ul></article><article class="card" id="automate-deployments"><div class="tag">Operations</div><h3>Automate deployments</h3><p>The same steps, run the same way every time, remove human slips.</p><ul><li>Put build, test and deploy steps in a pipeline.</li><li>Deploy only when the tests pass.</li><li>Keep a quick way to roll back.</li></ul></article><article class="card" id="review-logs"><div class="tag">Operations</div><h3>Review logs often</h3><p>Logs tell you what really happened, before users tell you.</p><ul><li>Keep logs in one place and search them.</li><li>Alert on errors and unusual spikes.</li><li>Never write passwords or keys into logs.</li></ul></article></section><section class="group" id="freebies"><h2>Free software and giveaways, safely</h2><article class="card" id="free-safely"><div class="tag">Free</div><h3>Getting software for free without getting hurt</h3><p>Plenty of excellent software is free. Most &ldquo;free giveaway&rdquo; traps are not.</p><ul><li>Download only from the official developer or your system&rsquo;s official store.</li><li>Prefer open-source software you can verify, for example from your Linux distribution&rsquo;s repositories.</li><li>A real giveaway never asks for card details, your password, or a payment for &ldquo;shipping&rdquo;.</li><li>Be wary of countdown timers and &ldquo;only today&rdquo; pressure.</li><li>Free tiers of well-known AI tools are fine to try. Read what they do with your data first.</li></ul></article></section><section class="group" id="ai"><h2>Responsible AI</h2><article class="card" id="responsible-ai"><div class="tag">AI</div><h3>Using AI responsibly</h3><p>AI is a tool that should serve people, with a human in charge.</p><ul><li>Check important AI answers against a real source.</li><li>Do not paste private or customer data into tools you do not control.</li><li>Say when content was made with AI.</li><li>Keep the final decision with a person.</li></ul></article></section>
+<div class="note">These guides are general good practice, written for OurApp. They are not legal or professional advice for your specific situation.</div>
+<footer>&copy; 2026 Spiridon Tsakonas (Cyrus Nash) &mdash; Light in the Dark Solutions &mdash; All Rights Reserved</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/ourapp-motion.js"></script>
+<script>OURAPP.mount("network",{dot:0x60a5fa,line:0xfbbf24,count:60});</script>
+<!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
+<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
+  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
+</a>
+<!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
+</body>
+</html>

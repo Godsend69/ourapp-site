@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspirations | OurApp</title>
+<meta name="description" content="The books, films and worlds that inspire OurApp.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05070f;color:#e6ecf7;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Cantarell,"Noto Sans",sans-serif}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 18px 110px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:26px;font-size:15px}
+nav.top a{color:#93c5fd;text-decoration:none} nav.top a:hover{text-decoration:underline}
+nav.top .brand{font-weight:800;color:#fff;font-size:20px;margin-right:8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 8px;background:linear-gradient(90deg,#93c5fd,#60a5fa 45%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b8c3d9;margin:0 0 22px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.toc a{padding:6px 12px;border-radius:999px;background:rgba(15,25,48,.9);border:1px solid rgba(96,165,250,.35);color:#cfe1ff;text-decoration:none;font-size:14px}
+section.group{margin:30px 0}
+section.group>h2{font-size:24px;margin:0 0 12px;color:#fde68a}
+.card{scroll-margin-top:20px;background:linear-gradient(135deg,rgba(22,30,52,.92),rgba(10,14,28,.92));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(147,197,253,.22);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 6px;font-size:19px;color:#fff}
+.card p{margin:6px 0;color:#d5def0}
+.card ul{margin:6px 0 0;padding-left:22px;color:#d5def0}
+.card:target{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.45),0 10px 30px rgba(0,0,0,.35)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;margin-bottom:4px}
+.note{margin-top:30px;padding:14px 16px;border-radius:14px;background:rgba(40,32,10,.92);border:1px solid rgba(251,191,36,.35);color:#f3e7c2;font-size:15px}
+footer{margin-top:34px;color:#8a96ad;font-size:14px;text-align:center}
+@media (max-width:640px){.wrap{padding:26px 12px 110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="index.html">OurApp</a><a href="dashboard.html">Dashboard</a><a href="features.html">Features</a><a href="best-practices.html">Best Practices</a><a href="tools.html">Tools</a><a href="guides.html">Guides</a><a href="earth-observation.html">Earth Observation</a><a href="inspirations.html">Inspirations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+<h1>Inspirations</h1>
+<p class="lead">The books, films and worlds that shaped how we think about humans and AI.</p>
+<div class="toc"><a href="#books">Books on humans and AI</a><a href="#films">Worlds and films</a></div>
+<section class="group" id="books"><h2>Books on humans and AI</h2><article class="card" id="life-3-0"><div class="tag">Max Tegmark, 2017</div><h3>Life 3.0</h3><p>Being Human in the Age of Artificial Intelligence. A physicist asks what future we want with AI, and how to steer toward it.</p></article><article class="card" id="superintelligence"><div class="tag">Nick Bostrom, 2014</div><h3>Superintelligence</h3><p>Paths, Dangers, Strategies. What could happen if machines surpass human intelligence, and how we might keep control.</p></article><article class="card" id="humans-need-not-apply"><div class="tag">Jerry Kaplan, 2015</div><h3>Humans Need Not Apply</h3><p>A Guide to Wealth and Work in the Age of Artificial Intelligence. How automation changes jobs and money.</p></article><article class="card" id="ai-guide-thinking-humans"><div class="tag">Melanie Mitchell, 2019</div><h3>Artificial Intelligence: A Guide for Thinking Humans</h3><p>A clear look at what today&rsquo;s AI can and cannot really do.</p></article><article class="card" id="master-algorithm"><div class="tag">Pedro Domingos, 2015</div><h3>The Master Algorithm</h3><p>The schools of machine learning, and the search for one learner that could learn anything.</p></article></section><section class="group" id="films"><h2>Worlds and films</h2><article class="card" id="dune"><div class="tag">Frank Herbert, 1965</div><h3>Dune</h3><p>Frank Herbert&rsquo;s novel about power, prophecy and survival on the desert planet Arrakis.</p><p>It was adapted for the screen by Denis Villeneuve in 2021, produced by Legendary Pictures, and into the survival game Dune: Awakening by Funcom in 2025.</p></article><article class="card" id="the-matrix"><div class="tag">The Wachowskis, 1999</div><h3>The Matrix</h3><p>The film that asked whether the world we see is real, and what it means to wake up.</p></article></section>
+<div class="note">We share these because they shaped our thinking. Find them by name at your library or bookshop.</div>
+<footer>&copy; 2026 Spiridon Tsakonas (Cyrus Nash) &mdash; Light in the Dark Solutions &mdash; All Rights Reserved</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/ourapp-motion.js"></script>
+<script>OURAPP.mount("network",{dot:0x60a5fa,line:0xfbbf24,count:60});</script>
+<!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
+<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
+  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
+</a>
+<!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
+</body>
+</html>
