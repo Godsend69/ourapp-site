@@ -1,0 +1,63 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Blue internal finish. Reconstructed activation and enhanced illumination; the titanium surface is preserved. */
+@property --oa-light-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ourapp-master-button.oa-internal { --oa-ring:#71eaff; }
+.ourapp-master-button.oa-internal .oa-well {
+ background:radial-gradient(circle at 50% 43%,#354e79 0%,#1d3255 65%,#102039 72%);
+ box-shadow:inset 0 4px 8px #081122,0 1px 1px #91baff50,0 4px 9px #09152880,0 0 7px #31b6ff99,0 0 18px #1387ff55;
+ transition:box-shadow 180ms ease;
+}
+.ourapp-master-button.oa-internal .oa-well::before,
+.ourapp-master-button.oa-internal .oa-well::after {
+ content:"";position:absolute;inset:2px;border-radius:50%;pointer-events:none;
+ mask-image:radial-gradient(closest-side,transparent 76%,#000 79% 96%,transparent 99%),repeating-conic-gradient(from -30deg,#000 0deg 60deg,transparent 60deg 90deg);
+ mask-composite:intersect;
+}
+.ourapp-master-button.oa-internal .oa-well::before {background:linear-gradient(145deg,#070e20,#25416c);}
+.ourapp-master-button.oa-internal .oa-well::after {
+ opacity:.84;
+ background:conic-gradient(from var(--oa-light-angle),#3983dc 0deg,#39dfff 35deg,#e1ffff 85deg,#6cf8ff 115deg,#3983dc 165deg,#3983dc 360deg);
+ animation:oa-blue-glide 4s linear infinite;
+ transition:opacity 180ms ease;
+}
+.ourapp-master-button.oa-internal .oa-face {
+ inset:10px;
+ background:radial-gradient(ellipse at 38% 12%,#91b7f4 0%,#638bcf 32%,#426aa7 70%,#2c4b81 100%);
+ border-color:#476fa8;border-top-color:#b0d1ff;
+ box-shadow:inset 0 1px 1px #d5e7ff70,inset 0 -3px 4px #1a326c66,0 3px 0 #294473,0 5px 0 #172f57,-3px 8px 10px #081427c0,-5px 13px 15px #09142880;
+}
+.ourapp-master-button.oa-internal .oa-face::before {border-color:#274b875e;border-bottom-color:#b5d4ff44;inset:4px;}
+.ourapp-master-button.oa-internal .oa-face::after {
+ border:clamp(2px,calc(var(--oa-disk) * .045),4px) solid #a2f9ff;inset:27%;box-shadow:0 0 6px #7defff,0 0 14px #32c8ff99,inset 0 0 6px #71eaff99;
+ animation:oa-blue-breathe 3s ease-in-out infinite;
+}
+@media (hover:hover) and (pointer:fine) {
+ .ourapp-master-button.oa-internal:hover .oa-face {box-shadow:inset 0 1px 1px #d5e7ff99,inset 0 -3px 4px #1a326c66,0 5px 0 #294473,0 8px 0 #172f57,-6px 15px 15px #081427c0,-8px 22px 22px #09142880;}
+ .ourapp-master-button.oa-internal:hover .oa-well::after {opacity:.9;}
+ .ourapp-master-button.oa-internal:hover .oa-well {box-shadow:inset 0 4px 8px #081122,0 0 7px #61eaff,0 0 22px #1ac9ffbb,0 0 38px #2066ff66;}
+}
+.ourapp-master-button.oa-internal:focus-visible .oa-well::after {opacity:1;}
+.ourapp-master-button.oa-internal:is(:active,[data-oa-pressed]) .oa-face {
+ transform:translateY(clamp(4px,calc(var(--oa-disk) * .10),8px)) scale(.88);
+ box-shadow:inset 0 3px 7px #18376d99,0 1px 0 #1b3462,0 2px 3px #08142788,0 0 12px #4498ff70;
+}
+.ourapp-master-button.oa-internal:is(:active,[data-oa-pressed]) .oa-face::after {animation:none;transition-duration:45ms;border-color:#efffff;box-shadow:0 0 5px #fff,0 0 14px #8affff,0 0 28px #20dfff,inset 0 0 12px #54b9ff;}
+.ourapp-master-button.oa-internal:is(:active,[data-oa-pressed]) .oa-well {transition-duration:45ms;box-shadow:inset 0 4px 8px #081122,0 0 3px 2px #baffff,0 0 12px 4px #39e8ff,0 0 28px 8px #168cff99,0 0 48px #1769ff88;}
+.ourapp-master-button.oa-internal:is(:active,[data-oa-pressed]) .oa-well::after {opacity:1;filter:brightness(1.65);animation:oa-blue-glide 900ms linear infinite;}
+@keyframes oa-blue-glide {to {--oa-light-angle:360deg;}}
+@keyframes oa-blue-breathe {0%,100%{opacity:.85}50%{opacity:1;box-shadow:0 0 8px #b7ffff,0 0 20px #38d7ffcc,inset 0 0 8px #71eaffaa;}}
+/* A user-controlled pause does not disable native button activation. */
+[data-oa-motion="paused"] .ourapp-master-button.oa-internal .oa-well::after,
+[data-oa-motion="paused"] .ourapp-master-button.oa-internal .oa-face::after,
+.ourapp-master-button.oa-internal:disabled .oa-well::after,
+.ourapp-master-button.oa-internal:disabled .oa-face::after {animation-play-state:paused;}
+.ourapp-master-button.oa-internal:disabled {opacity:.5;cursor:not-allowed;}
+.ourapp-master-button.oa-internal:disabled .oa-face {transform:none;}
+@media(prefers-reduced-motion:reduce) {
+ .ourapp-master-button.oa-internal:is(:active,[data-oa-pressed]) .oa-face {transform:none;}
+ .ourapp-master-button.oa-internal .oa-well,.ourapp-master-button.oa-internal .oa-well::after,.ourapp-master-button.oa-internal .oa-face::after {transition:none;animation:none!important;}
+}
+@media(forced-colors:active) {
+ .ourapp-master-button.oa-internal .oa-well::before,.ourapp-master-button.oa-internal .oa-well::after {display:none;}
+ .ourapp-master-button.oa-internal .oa-face::after {animation:none;border-color:Highlight;}
+}

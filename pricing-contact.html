@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact for Upgrade</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Contact for Upgrade | THE LIGHT HUB</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <style>
     body {
       font-family: Arial, sans-serif;
@@ -90,27 +91,32 @@
       text-align: center;
     }
   </style>
-</head>
-<body>
-  <div class="container">
-    <h1>Contact for Upgrade</h1>
-    <div class="contact-options">
-      <button class="contact-btn" onclick="showForm('Pro')">Contact for Pro</button>
-      <button class="contact-btn" onclick="showForm('Enterprise')">Contact for Enterprise</button>
-    </div>
-    <form class="contact-form" id="contactForm">
-      <span class="plan-label" id="planLabel"></span>
-      <input type="hidden" id="plan" name="plan">
-      <label for="name">Your Name</label>
-      <input type="text" id="name" required autocomplete="name">
-      <label for="email">Your Email</label>
-      <input type="email" id="email" required autocomplete="email">
-      <label for="message">Message</label>
-      <textarea id="message" rows="4" placeholder="Your message"></textarea>
-      <button type="submit">Send Request</button>
-    </form>
-  </div>
-  <script>
+<link href="assets/ourapp-master-button.css" rel="stylesheet"/>
+<link href="assets/ourapp-navigation-mount.css" rel="stylesheet"/>
+<link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
+<link href="assets/ourapp-fluid.css" rel="stylesheet"/>
+<script defer="" src="assets/ourapp-activation.js"></script>
+<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script></head>
+<body class="light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
+<div class="container hub-glass">
+<h1>Contact for Upgrade</h1>
+<div class="contact-options">
+<button class="contact-btn ourapp-master-button oa-internal" onclick="showForm('Pro')"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact for Pro</span></button>
+<button class="contact-btn ourapp-master-button oa-internal" onclick="showForm('Enterprise')"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact for Enterprise</span></button>
+</div>
+<form class="contact-form hub-glass" id="contactForm">
+<span class="plan-label" id="planLabel"></span>
+<input id="plan" name="plan" type="hidden"/>
+<label for="name">Your Name</label>
+<input autocomplete="name" id="name" required="" type="text"/>
+<label for="email">Your Email</label>
+<input autocomplete="email" id="email" required="" type="email"/>
+<label for="message">Message</label>
+<textarea id="message" placeholder="Your message" rows="4"></textarea>
+<button class="ourapp-master-button oa-internal" type="submit"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Send Request</span></button>
+</form>
+</div>
+<script>
     function showForm(planName) {
       document.getElementById('plan').value = planName;
       document.getElementById('planLabel').textContent = "Selected plan: " + planName;
@@ -134,14 +140,8 @@
       window.location.href = mailto;
     };
   </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="assets/ourapp-motion.js"></script>
-<script>OURAPP.mount("network",{dot:0xfbbf24,line:0x60a5fa,count:75});</script>
 <!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
-<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
-  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
-  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
-</a>
+<a class="ourapp-master-button oa-internal oa-ecosystem" href="https://lightinthedarksolutions.com/" id="eco-home-return" rel="noopener" target="_blank" title="Return to the Ecosystem"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">ECOSYSTEM</span></a>
 <!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
-</body>
+<button aria-pressed="false" class="ourapp-master-button oa-internal hub-motion" id="hub-motion" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Atmosphere: OFF — play</span></button><footer class="hub-footer">© 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved.</footer></body>
 </html>

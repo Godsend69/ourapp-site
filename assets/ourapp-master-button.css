@@ -1,0 +1,94 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Native anchor; the face moves, the activation area never moves. */
+.ourapp-master-button {
+  --oa-disk: 76px;
+  --oa-ring: #64f6f5;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 132px;
+  max-width: 100%;
+  min-height: 124px;
+  padding: 8px 4px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #e6edf0;
+  font: 600 12px/1.35 system-ui, sans-serif;
+  letter-spacing: .035em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  vertical-align: top;
+  -webkit-tap-highlight-color: transparent;
+}
+.ourapp-master-button .oa-well {
+  box-sizing: border-box;
+  width: var(--oa-disk);
+  height: var(--oa-disk);
+  flex: 0 0 var(--oa-disk);
+  position: relative;
+  border-radius: 50%;
+  background: #222b30;
+  box-shadow: inset 0 3px 6px #000b, 0 1px 0 #dce8ee35;
+  isolation: isolate;
+}
+.ourapp-master-button .oa-face {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 13%, #84959f 0%, #687b86 35%, #4c5c65 75%, #45535d 100%);
+  border: 1px solid #75868e;
+  border-top-color: #e2edf0;
+  box-shadow: inset 0 1px 1px #e9f8ff66, inset 0 -2px 3px #1f2c3566, 0 3px 0 #34424a, 0 5px 0 #243039, -3px 9px 10px #000b, -6px 16px 21px #0005;
+  transform: translateY(0) scale(1);
+  transition: transform 190ms cubic-bezier(.2,.8,.2,1), box-shadow 190ms ease;
+  pointer-events: none;
+}
+.ourapp-master-button .oa-face::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #26374165;
+  border-bottom-color: #d7ecf325;
+  border-radius: 50%;
+}
+.ourapp-master-button .oa-face::after {
+  content: "";
+  position: absolute;
+  inset: 31%;
+  border: 2px solid #78969c;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #72d6d620;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.ourapp-master-button .oa-label {overflow-wrap:anywhere; color:inherit; text-shadow:0 1px 3px #0009;}
+@media (hover:hover) and (pointer:fine) {
+  .ourapp-master-button:hover .oa-face {
+    transform: translateY(clamp(-10px,calc(var(--oa-disk) * -.16),-5px)) scale(1.10);
+    box-shadow: inset 0 1px 1px #e9f8ff99, inset 0 -2px 3px #1f2c3566, 0 5px 0 #34424a, 0 8px 0 #243039, -7px 17px 18px #000b, -10px 24px 28px #0007;
+  }
+  .ourapp-master-button:hover .oa-face::after {border-color:var(--oa-ring);box-shadow:0 0 5px #eaffff,0 0 15px #64f6f5,0 0 30px #12cfffaa,inset 0 0 10px #64f6f599;}
+}
+.ourapp-master-button:focus-visible {outline:2px solid var(--oa-ring);outline-offset:3px;}
+.ourapp-master-button:focus-visible .oa-face::after {border-color:var(--oa-ring);box-shadow:0 0 5px #eaffff,0 0 15px #64f6f5,0 0 30px #12cfffaa,inset 0 0 10px #64f6f599;}
+.ourapp-master-button:is(:active,[data-oa-pressed]) .oa-face {
+  transform:translateY(clamp(4px,calc(var(--oa-disk) * .10),8px)) scale(.88);
+  box-shadow:inset 0 3px 5px #17232c99,0 1px 0 #243039,0 2px 3px #0008;
+  transition-duration:55ms;
+}
+.ourapp-master-button:is(:active,[data-oa-pressed]) .oa-face::after {border-color:var(--oa-ring);box-shadow:0 0 5px #eaffff,0 0 15px #64f6f5,0 0 30px #12cfffaa,inset 0 0 10px #64f6f599;}
+@media(prefers-reduced-motion:reduce) {
+  .ourapp-master-button .oa-face,.ourapp-master-button .oa-face::after {transition:none;}
+  .ourapp-master-button:hover .oa-face,.ourapp-master-button:is(:active,[data-oa-pressed]) .oa-face {transform:none;}
+}
+@media(forced-colors:active) {
+  .ourapp-master-button {color:LinkText;}
+  .ourapp-master-button .oa-well,.ourapp-master-button .oa-face {border:1px solid ButtonText;}
+  .ourapp-master-button .oa-face::after {border-color:Highlight;}
+  .ourapp-master-button:focus-visible {outline-color:Highlight;}
+}

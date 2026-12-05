@@ -254,7 +254,9 @@
     ];
     var loader = new THREE.TextureLoader();
     var R = 1.0;
+    var smallScale = 0.4;
     var grp = new THREE.Group(); scene.add(grp);
+    grp.scale.setScalar(smallScale);
     var idx = 0;
 
     var earth = new THREE.Mesh(
@@ -295,6 +297,7 @@
       new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(shCanvas), transparent:true, opacity:0.85, depthWrite:false })
     );
     scene.add(shadow);
+    shadow.scale.setScalar(smallScale);
 
     // ---- interaction state ----
     var state = {
@@ -335,7 +338,9 @@
       var sx = (v.x * 0.5 + 0.5) * global.innerWidth;
       var sy = (-v.y * 0.5 + 0.5) * global.innerHeight;
       // approximate on-screen radius of the sphere
-      var rPx = (R / camera.position.z) * global.innerHeight * 0.55;
+      var rPx = R * grp.scale.x * global.innerHeight /
+        (2 * (camera.position.z - grp.position.z) *
+        Math.tan(camera.fov * Math.PI / 360));
       return Math.hypot(cx - sx, cy - sy) <= rPx;
     }
 
@@ -360,21 +365,17 @@
       var over = cursorOverGlobe(e.clientX, e.clientY);
       state.overGlobe = over;
       document.body.classList.toggle('orrery-grab', over);
-      // free roam only when she has NOT been placed and cursor is not on her
-      if (!state.big && !state.placed){
-        state.tPosX = ((e.clientX/global.innerWidth)*2-1) * 2.4;
-        state.tPosY = -((e.clientY/global.innerHeight)*2-1) * 1.3;
-      }
+      // small mode is autonomous now: no cursor-follow positioning
     });
 
-    // press on the globe -> start placing (grab)
-    global.addEventListener('mousedown', function(e){
-      if (state.big || state.hidden) return;
-      if (cursorOverGlobe(e.clientX, e.clientY)){
-        state.placing = true; state.placed = true;
-        document.body.classList.add('orrery-grabbing');
-        e.preventDefault();
-      }
+    // Autonomous Earth: direct navigation without cursor following.
+    global.addEventListener('click', function(e){
+      if (state.big || state.hidden || e.button !== 0) return;
+      if (e.target.closest && e.target.closest(
+        'a,button,input,textarea,select,label,[contenteditable]'
+      )) return;
+      if (!cursorOverGlobe(e.clientX, e.clientY)) return;
+      global.open('https://earth.google.com/web/', '_blank', 'noopener,noreferrer');
     });
     global.addEventListener('mouseup', function(){
       if (state.placing){ state.placing = false; document.body.classList.remove('orrery-grabbing'); }
@@ -500,23 +501,23 @@
     });
 
     function goBig(){
-      state.big = true; state.hidden = false; if(grp) grp.visible = true; state.zoom = 3.0; state.tPosX = 0; state.tPosY = 0;
+      state.big = true; state.hidden = false; if(grp) grp.visible = true; grp.scale.setScalar(1); state.zoom = 3.0; state.tPosX = 0; state.tPosY = 0;
       if (stageEl){ stageEl.style.zIndex = '9998'; stageEl.style.pointerEvents = 'auto'; }
       dom.style.pointerEvents = 'auto';
       dom.style.cursor = 'grab';
       document.body.classList.add('orrery-big');
       // an exit button to come back
       if (!document.getElementById('orrery-exit')){
-        var ex=document.createElement('div'); ex.id='orrery-exit';
-        ex.textContent='✕ close globe';
-        ex.style.cssText='position:fixed;top:14px;right:16px;z-index:10001;color:#9fc4ff;background:rgba(8,14,26,0.85);border:1px solid rgba(126,192,255,0.5);border-radius:8px;padding:7px 12px;font:13px Arial;cursor:pointer;';
+        var ex=document.createElement('button'); ex.id='orrery-exit'; ex.type='button'; ex.className='ourapp-master-button oa-internal';
+        ex.innerHTML='<span class="oa-well" aria-hidden="true"><span class="oa-face"></span></span><span class="oa-label">✕ close globe</span>';
+        ex.style.cssText='position:fixed;top:14px;right:16px;z-index:10001;';
         ex.onclick=function(ev){ ev.stopPropagation(); goSmall(); };
         document.body.appendChild(ex);
       }
-      document.getElementById('orrery-exit').style.display='block';
+      document.getElementById('orrery-exit').style.display='inline-flex';
     }
     function goSmall(){
-      state.big = false; state.zoom = 6; state.manualX = 0;
+      state.big = false; grp.scale.setScalar(smallScale); state.zoom = 6; state.manualX = 0;
       if (stageEl){ stageEl.style.zIndex = '0'; stageEl.style.pointerEvents = 'none'; }
       dom.style.pointerEvents = 'none';
       document.body.classList.remove('orrery-big');
@@ -546,15 +547,35 @@
       // camera zoom ease
       camera.position.z += (state.zoom - camera.position.z) * 0.08;
 
-      // position: small mode follows cursor; big mode centers
-      if (state.big){ state.tPosX = 0; state.tPosY = 0; }
-      state.posX += (state.tPosX - state.posX) * 0.06;
-      state.posY += (state.tPosY - state.posY) * 0.06;
-      grp.position.x = state.posX; grp.position.y = state.posY;
-      shadow.position.x = state.posX + R*0.35;
-      shadow.position.y = state.posY - R*1.15;
-      shadow.position.z = -0.2;
-      shadow.visible = !state.big; // hide ground shadow in space-big mode
+      // Autonomous elliptical orbit with real perspective depth.
+      var phase = performance.now() * Math.PI * 2 / 30000;
+      var depth = state.big ? 0 : Math.cos(phase);
+      var distance = camera.position.z - depth * 1.35;
+      var halfH = distance * Math.tan(camera.fov * Math.PI / 360);
+      var halfW = halfH * camera.aspect;
+
+      grp.position.set(
+        state.big ? 0 : Math.sin(phase) * Math.max(0, halfW - 0.6) * 0.85,
+        state.big ? 0 : -Math.cos(phase) * Math.max(0, halfH - 0.6) * 0.30,
+        depth * 1.35
+      );
+
+      state.posX = grp.position.x;
+      state.posY = grp.position.y;
+
+      if (stageEl && !state.big) {
+        stageEl.style.setProperty(
+          'z-index', depth >= 0 ? '50' : '0', 'important'
+        );
+      }
+
+      shadow.position.set(
+        grp.position.x + R * 0.35 * smallScale,
+        grp.position.y - R * 1.15 * smallScale,
+        grp.position.z - 0.2
+      );
+
+      shadow.visible = !state.big && !state.hidden; // hide shadow when globe is hidden or enlarged
 
       renderer.render(scene, camera);
     })();
@@ -746,7 +767,7 @@
     ].join(',');
     var banners = Array.prototype.slice.call(document.querySelectorAll(sel));
     // de-dupe
-    banners = banners.filter(function (el, i) { return banners.indexOf(el) === i; });
+    banners = banners.filter(function (el, i) { return banners.indexOf(el) === i && !el.classList.contains('ourapp-master-button'); });
     if (!banners.length) return;
     banners.forEach(function (el) {
       el.style.display = el.style.display || 'inline-block';

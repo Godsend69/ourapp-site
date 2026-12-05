@@ -1,0 +1,34 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Reconstructed surfaces; no changes to master faces or native actions. */
+html body .cosmic-surface{background:rgba(5,14,26,.76)!important;color:#eef4fb!important;border:1px solid #719dc54a!important;box-shadow:0 6px 26px #0005!important;border-radius:14px;max-width:100%;}
+html body .cosmic-surface :is(.text-gray-500,.text-gray-600,.text-gray-700,.text-gray-800,.text-gray-900){color:#d5e0ec!important;}
+html body .cosmic-surface :is(.text-blue-700,.text-blue-800,.text-blue-900){color:#b7dfff!important;}
+html body .cosmic-footer{background:#091321d9!important;color:#c2d1e2!important;padding:18px 108px 18px 18px!important;box-shadow:none!important;border-top:1px solid #83a7c43d;font-size:12px!important;text-align:center;}
+html body #eco-home-return.ourapp-master-button{position:fixed;inset:auto 12px 12px auto;z-index:11000;margin:0;--oa-disk:48px;width:94px;min-height:82px;gap:6px;padding:5px;background:#081626e8;border:1px solid #83a7c450;}
+html body #eco-home-return .oa-label{font-size:10px;}
+html body.cosmic-page{margin:0;min-height:100vh;width:100%;background:#030b15!important;color:#eef4fb;font:16px/1.6 system-ui,sans-serif;isolation:isolate;overflow-x:hidden;box-sizing:border-box;}
+.cosmic-page *, .cosmic-page *::before,.cosmic-page *::after{box-sizing:border-box;}
+.cosmic-page .cosmic-backdrop{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat url('cosmic-sanctuary.webp');pointer-events:none;overflow:hidden;}
+.cosmic-page .cosmic-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#030a1455,#02091466);}
+.cosmic-page .cosmic-backdrop video{width:100%;height:100%;object-fit:cover;display:block;}
+.cosmic-page .bg-clickable{background:none!important;z-index:0;}
+.cosmic-page .main-content-z{position:relative;z-index:1;}
+html body.cosmic-page nav.oa-nav-layout{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));max-width:1120px!important;width:calc(100% - 32px)!important;margin:18px auto!important;background:#071321d9!important;gap:8px!important;}
+html body.cosmic-page nav .ourapp-master-button.ourapp-master-button{--oa-disk:45px;width:100%;min-height:84px;gap:6px;padding:8px 2px 4px;}
+.cosmic-page main{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:1140px;margin:0 auto;padding:24px 20px 34px;gap:12px;}
+.cosmic-page .main-headline{font:400 clamp(36px,5vw,68px)/1.1 Georgia,serif;letter-spacing:.03em;text-shadow:0 3px 20px #000;margin:22px 0 0;}
+.cosmic-page .main-subtitle,.cosmic-page .white-welcome,.cosmic-page main>p{max-width:700px;color:#f1f5fa!important;text-shadow:0 2px 6px #000,0 0 14px #000;margin:0 auto 10px;}
+.cosmic-page main>h1{margin:0;font:400 28px Georgia,serif;}
+.cosmic-page main>div.cosmic-home-solution{width:auto;max-width:100%;padding:10px 24px;margin:0 auto;background:#071321b3!important;}
+.cosmic-page .cosmic-home-solution h2{margin:0;font-size:16px;}
+.cosmic-page .cosmic-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,920px);margin:0 auto;}
+.cosmic-page .cosmic-feature-grid>.cosmic-surface{padding:14px 18px;display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:12px;text-align:left;}
+.cosmic-page .cosmic-feature-grid .ourapp-master-button.oa-text-link{width:auto;min-height:44px;display:flex;gap:7px;justify-content:flex-start;}
+.cosmic-page .cosmic-feature-grid .oa-text-link .oa-label{background:transparent!important;color:#e3edf8!important;text-align:left;font-size:13px;font-weight:400;}
+.cosmic-page .cosmic-feature-grid .ourapp-master-button:not(.oa-text-link){--oa-disk:55px;width:120px;min-height:92px;gap:6px;}
+.cosmic-page .bottom-links-bar{display:flex;gap:12px;justify-content:center;align-items:center;background:transparent!important;padding:10px!important;box-shadow:none!important;}
+.cosmic-page .bottom-links-bar .ourapp-master-button{--oa-disk:48px;min-height:84px;}
+html body.cosmic-page .cosmic-motion-control.ourapp-master-button{position:relative;z-index:2;display:flex;margin:4px auto;--oa-disk:38px;min-height:72px;width:122px;gap:6px;}
+.cosmic-page .cosmic-footer{position:relative;z-index:1;margin:10px 0 0;}
+@media(max-width:900px){html body.cosmic-page nav.oa-nav-layout{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(max-width:700px){.cosmic-page .cosmic-feature-grid{grid-template-columns:1fr;}.cosmic-page .cosmic-feature-grid>.cosmic-surface{grid-template-columns:100px minmax(0,1fr);padding:10px;gap:5px;}.cosmic-page .cosmic-feature-grid .ourapp-master-button:not(.oa-text-link){width:100px;}.cosmic-page main{padding:12px 10px 26px;}html body.cosmic-page nav .ourapp-master-button.ourapp-master-button{width:100%;--oa-disk:39px;min-height:70px;gap:5px;}html body.cosmic-page nav .ourapp-master-button.ourapp-master-button .oa-label{font-size:10px;padding:3px 2px;}}

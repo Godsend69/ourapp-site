@@ -1,0 +1,19 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+.spheres-cosmos>a {display:flex;flex-direction:column;align-items:center;gap:12px;color:#e5f1ff;text-decoration:none;}
+.sphere-caption {font:600 16px/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000;}
+.spheres-cosmos>a:focus-visible {outline:2px solid #8ce8ff;outline-offset:8px;border-radius:20px;}
+.sphere-gateway {position:relative;max-width:1050px;margin:0 auto;padding:24px 18px;}
+.sphere-gateway nav {margin:0 auto 20px;}
+html body.light-hub-page .sphere-gateway nav.oa-nav-layout:not(.dash-nav) {max-width:530px!important;}
+.sphere-gateway {font:16px/1.65 system-ui,sans-serif;}
+.sphere-gateway .sphere-hero {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:32px;margin:24px 0;}
+.sphere-hero img {width:100%;max-width:480px;aspect-ratio:1;object-fit:contain;border-radius:50%;mask-image:radial-gradient(circle,#000 63%,transparent 76%);filter:drop-shadow(0 0 28px #4ba9e650);}
+.sphere-hero h1 {font:400 clamp(38px,6vw,78px)/1.08 Georgia,serif;color:#f2dda5;margin:6px 0 16px;}
+.sphere-hero .eyebrow {color:#b4d8f6;letter-spacing:.2em;font-size:12px;text-transform:uppercase;}
+.sphere-hero h2 {font:400 23px/1.35 Georgia,serif;color:#e4ecff;}
+.sphere-hero p {color:#e4eef8;text-shadow:0 2px 7px #000;max-width:520px;}
+.sphere-links {padding:18px 22px;margin:18px 0;}
+.sphere-links h2 {font:400 24px Georgia,serif;color:#f2dda5;margin:0 0 10px;}
+.sphere-links .hub-resource-actions {border:0;}
+.sphere-gateway .hub-footer {margin:20px 0;}
+@media(max-width:700px){.sphere-gateway .sphere-hero{grid-template-columns:1fr;text-align:center;gap:12px;}.sphere-hero img{width:min(72vw,330px);margin:auto;}.sphere-hero p{margin:auto;}.sphere-links{padding:12px;}}

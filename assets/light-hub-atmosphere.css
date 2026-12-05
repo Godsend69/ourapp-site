@@ -1,0 +1,44 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Shared atmosphere only; existing controls and native behavior retained. */
+html {background:#030913!important;}
+html body.light-hub-page {background:#030913 linear-gradient(180deg,#03091366,#030913a6) !important;background-image:linear-gradient(180deg,#03091366,#030913a6),url("terrace-poster.webp") !important;background-size:cover!important;background-position:center!important;color:#eaf1fa;isolation:isolate;min-height:100vh;box-sizing:border-box;overflow-x:hidden;padding-bottom:0;}
+ .light-hub-page .hub-atmosphere {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#030913 url('terrace-poster.webp') center/cover no-repeat;}
+.light-hub-page .hub-atmosphere::before {content:"";position:absolute;inset:-4%;background:inherit;animation:hub-depth 36s ease-in-out infinite alternate;animation-play-state:paused;}
+.light-hub-page .hub-atmosphere video {width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;visibility:hidden;}
+.light-hub-page[data-hub-mode="video"] .hub-atmosphere video {visibility:visible;}
+.light-hub-page[data-hub-motion="running"][data-hub-mode="ambient"] .hub-atmosphere::before {animation-play-state:running;}
+.light-hub-page .hub-atmosphere::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,17,.42),rgba(2,8,17,.68));}
+.light-hub-page.hub-orbit .hub-atmosphere::after {background:rgba(2,8,17,.78);}
+@keyframes hub-depth {0%{transform:translate(-1%,0) scale(1.02)}100%{transform:translate(1%,1%) scale(1.07)}}
+html body.light-hub-page .bg-clickable,html body.light-hub-page .dashboard-background-link,html body.light-hub-page .bg-overlay {background:transparent!important;}
+html body.light-hub-page .cosmic-surface,html body.light-hub-page .hub-glass {background:rgba(5,14,26,.76)!important;color:#eef4fb!important;border:1px solid #719dc54a!important;box-shadow:0 6px 26px #0005!important;border-radius:0!important;box-sizing:border-box;max-width:100%;}
+.light-hub-page .hub-glass :is(h1,h2,h3,h4,label,p,li) {color:inherit;}
+.light-hub-page :is(.text-gray-500,.text-gray-600,.text-gray-700,.text-gray-800,.text-gray-900,.text-green-700,.text-green-800) {color:#dae6f2!important;}
+.light-hub-page :is(.text-blue-700,.text-blue-800,.text-blue-900) {color:#b7dfff!important;}
+.light-hub-page a:not(.ourapp-master-button) {color:#b8dfff;}
+.light-hub-page :is(input:not([type=submit]):not([type=button]),textarea,select) {color:#172334;background-color:#f1f5fa;max-width:100%;box-sizing:border-box;}
+.light-hub-page nav.oa-nav-layout:not(.dash-nav) {max-width:1120px!important;width:calc(100% - 24px)!important;margin:12px auto!important;background:#071321ce!important;gap:6px!important;padding:8px!important;}
+.light-hub-page nav.oa-nav-layout:not(.dash-nav) .ourapp-master-button.ourapp-master-button {--oa-disk:43px;flex:0 1 98px;width:98px;min-height:76px;gap:6px;padding:4px 2px;}
+.light-hub-page nav.oa-nav-layout .oa-label {font-size:11px;}
+html body.light-hub-page footer.hub-footer {position:relative;text-align:center;width:100%;background:linear-gradient(180deg,transparent 0%,rgba(3,9,19,.52) 48%,rgba(3,9,19,.88) 100%)!important;color:#d2dfed!important;padding:64px max(16px,5vw) 104px!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;font:12px/1.6 system-ui,sans-serif;box-sizing:border-box;}
+.light-hub-page .wrap:has(>footer.hub-footer),.light-hub-page .sphere-gateway:has(>footer.hub-footer){padding-bottom:0!important;}
+.light-hub-page .hub-motion.ourapp-master-button {margin-top:32px!important;margin-bottom:12px!important;}
+/* Rectangular architectural information surfaces. Native controls, globe and modal geometry are excluded. */
+html body.light-hub-page article.card,html body.light-hub-page .note {border-radius:0!important;box-shadow:none;}
+html body.light-hub-page article.card {background:linear-gradient(135deg,rgba(8,19,34,.82),rgba(8,19,34,.68))!important;padding:14px 18px;border:1px solid #91b9d444;}
+html body.light-hub-page article.card:target {border-color:#e4c283;box-shadow:0 0 0 1px #e4c283!important;}
+html body.light-hub-page .note {background:rgba(35,28,12,.76)!important;}
+@media(max-width:480px){html body.light-hub-page footer.hub-footer{padding:48px 16px 100px!important;}}
+html body.light-hub-page #eco-home-return.ourapp-master-button {position:fixed;inset:auto 12px 12px auto;z-index:11000;margin:0;--oa-disk:48px;width:94px;min-height:82px;gap:6px;padding:5px;background:#081626e8;border:1px solid #83a7c450;}
+.light-hub-page .hub-motion.ourapp-master-button {--oa-disk:38px;display:flex;margin:14px auto;min-height:72px;width:125px;gap:5px;padding:5px;position:relative;}
+.light-hub-page .hub-motion .oa-label {font-size:11px;}
+.light-hub-page .bottom-links-bar {background:transparent!important;box-shadow:none!important;padding:14px!important;}
+.light-hub-page .hero #globe3d {max-width:100%;}
+.light-hub-page .hero #globe3d canvas {max-width:100%;height:auto!important;}
+@media(max-width:700px){html body.light-hub-page nav.oa-nav-layout:not(.dash-nav) .ourapp-master-button.ourapp-master-button {--oa-disk:36px;width:78px;flex-basis:78px;min-height:66px;gap:4px;}.light-hub-page nav.oa-nav-layout .oa-label{font-size:10px;}html body.light-hub-page #eco-home-return.ourapp-master-button {--oa-disk:39px;width:77px;min-height:70px;}}
+
+
+/* Contact's original fixed navigation and content-box width cannot accommodate the larger controls. */
+html body.hub-contact nav.oa-nav-layout {position:relative;inset:auto;}
+.hub-contact .nav-spacer {display:none;}
+.hub-contact .centered-content :is(.main-card,.like-comment-section) {box-sizing:border-box;width:min(520px,calc(100% - 24px));max-width:100%;}

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Free Software</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
+<meta charset="utf-8"/>
+<title>Free Software | THE LIGHT HUB</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
     body {
       background: #111 url('assets/2560x1440-px-bridge-castle-cathedral-dark-souls-iii-moon-screen-shot-video-games-village-anime-death-note-hd-art-wallpaper-preview.jpg') repeat-y center top;
       background-size: cover;
@@ -15,6 +16,15 @@
       margin: 0;
       padding: 0;
     }
+    /* Page-owned layout: no intrinsic-width expansion or hidden clipping. */
+    .blog-main { flex: 1 1 auto; width: min(56rem, calc(100% - 24px)); min-width: 0; box-sizing: border-box; margin: 2.5rem auto 0; padding-bottom: 1rem; overflow-wrap: anywhere; }
+    .blog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .blog-post-card, .comment-board-section { min-width: 0; width: 100%; box-sizing: border-box; }
+    .blog-actions, .blog-form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .blog-actions { margin: .75rem 0 .5rem; }
+    .blog-form input { flex: 1 1 12rem; min-width: 0; width: 100%; box-sizing: border-box; }
+    @media (min-width: 768px) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .blog-post-card { padding: 1rem; } .blog-form { flex-direction: column; align-items: stretch; } .blog-form input { flex: 0 1 auto; } .blog-form button { align-self: flex-start; } }
     .like-btn.liked { background-color: #dbeafe; color: #1d4ed8;}
     .comment-list { max-height: 120px; overflow-y: auto; }
     .badge-link {
@@ -53,7 +63,7 @@
       text-shadow: 0 0 6px #bbf7d0;
     }
   </style>
-  <script>
+<script>
     document.addEventListener('DOMContentLoaded', function() {
       // Like Button Logic
       document.querySelectorAll('.like-btn').forEach(function(btn) {
@@ -112,125 +122,112 @@
       }
     });
   </script>
-</head>
-<body class="bg-pink-50 min-h-screen flex flex-col">
-  <!-- Navbar -->
-  <nav class="bg-white shadow p-4 flex gap-6 items-center">
-    <a href="index.html" class="font-bold text-2xl text-blue-700">OurApp</a>
-    <a href="dashboard.html" class="text-gray-800 hover:text-blue-600">Dashboard</a>
-    <a href="features.html" class="text-gray-800 hover:text-blue-600">Features</a>
-    <a href="pricing.html" class="text-gray-800 hover:text-blue-600">Pricing</a>
-    <a href="about-us.html" class="text-gray-800 hover:text-blue-600">About</a>
-    <a href="contact.html" class="text-gray-800 hover:text-blue-600">Contact</a>
-    <a href="blog.html" class="font-bold underline underline-offset-4 text-blue-800">Blog</a>
-    <a href="best-practices.html" class="text-gray-800 hover:text-blue-600">Best Practices</a>
-    <a href="spheres-of-destiny.html" class="text-yellow-500 font-bold hover:underline underline-offset-4" title="SPHERES OF DESTINY">SPHERES OF DESTINY</a>
-    <a href="earth-in-motion.html" class="text-yellow-500 font-bold hover:underline underline-offset-4" title="EARTH IN MOTION">EARTH IN MOTION</a>
-  </nav>
-  <!-- Blog main content -->
-  <main class="flex-1 max-w-4xl mx-auto mt-10 pb-4">
-    <h1 class="text-4xl font-extrabold text-blue-800 text-center mb-2">
-      <a class="blog-title-link"
-        href="tools.html#free-software"
-        target="_blank" rel="noopener"
-        title="Free Software Foundation"
-      >Free Software</a>
-    </h1>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Blog Post 1 -->
-      <div class="bg-white rounded-xl shadow p-6 blog-post-card">
-        <h2 class="text-2xl font-bold text-blue-700 mb-1">
-          <a class="post-title-link"
-            href="blog-post-1.html"
-            target="_blank" rel="noopener"
-            title="Launching OurApp 2.0 - Google Search"
-          >Launching OurApp 2.0 <span>🚀</span></a>
-        </h2>
-        <div class="text-gray-500 text-sm mb-2">2025-06-01</div>
-        <p class="mb-2">Discover what's new in OurApp 2.0: enhanced analytics, better security, and more!</p>
-        <div class="flex flex-row gap-2 items-center mt-3 mb-2">
-          <button type="button" class="like-btn px-3 py-1 border rounded bg-blue-100 text-blue-900 font-semibold flex items-center gap-1 transition">
+<link href="assets/ourapp-master-button.css" rel="stylesheet"/>
+<link href="assets/ourapp-navigation-mount.css" rel="stylesheet"/>
+<link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
+<link href="assets/ourapp-fluid.css" rel="stylesheet"/>
+<script defer="" src="assets/ourapp-activation.js"></script>
+<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script></head>
+<body class="bg-pink-50 min-h-screen flex flex-col light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
+<!-- Navbar -->
+<nav class="bg-white shadow p-4 flex gap-6 items-center oa-nav-layout">
+<a class="ourapp-master-button oa-internal" href="index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">THE LIGHT HUB</span></a>
+<a class="ourapp-master-button oa-internal" href="dashboard.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Dashboard</span></a>
+<a class="ourapp-master-button oa-internal" href="features.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Features</span></a>
+<a class="ourapp-master-button oa-internal" href="pricing.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pricing</span></a>
+<a class="ourapp-master-button oa-internal" href="about-us.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About</span></a>
+<a class="ourapp-master-button oa-internal" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact</span></a>
+<a class="ourapp-master-button oa-internal" href="blog.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blog</span></a>
+<a class="ourapp-master-button oa-internal" href="best-practices.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Best Practices</span></a>
+<a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html" title="SPHERES OF DESTINY"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a>
+<a class="ourapp-master-button oa-internal" href="earth-in-motion.html" title="EARTH IN MOTION"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">EARTH IN MOTION</span></a>
+</nav>
+<!-- Blog main content -->
+<main class="blog-main">
+<h1 class="text-4xl font-extrabold text-blue-800 text-center mb-2">
+<a class="ourapp-master-button oa-internal" href="tools.html#free-software" rel="noopener" target="_blank" title="Free Software Foundation"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Free Software</span></a>
+</h1>
+<div class="blog-grid">
+<!-- Blog Post 1 -->
+<div class="rounded-xl shadow p-6 blog-post-card cosmic-surface">
+<h2 class="text-2xl font-bold text-blue-700 mb-1">
+<a class="ourapp-master-button oa-internal" href="blog-post-1.html" rel="noopener" target="_blank" title="Launching THE LIGHT HUB 2.0 - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Launching THE LIGHT HUB 2.0 🚀</span></a>
+</h2>
+<div class="text-gray-500 text-sm mb-2">2025-06-01</div>
+<p class="mb-2">Discover what's new in THE LIGHT HUB 2.0: enhanced analytics, better security, and more!</p>
+<div class="blog-actions">
+<button class="like-btn ourapp-master-button oa-internal" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">
             👍 <span class="like-count">0</span> Like
-          </button>
-          <button type="button" class="comment-toggle px-3 py-1 border rounded bg-gray-100 text-gray-700 font-semibold flex items-center gap-1 transition">
+          </span></button>
+<button class="comment-toggle ourapp-master-button oa-internal" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">
             💬 Comment
-          </button>
-        </div>
-        <div class="comment-section hidden mt-2">
-          <ul class="comment-list text-sm mb-2"></ul>
-          <form class="comment-form flex items-center gap-2">
-            <input type="text" class="comment-input border rounded p-1 flex-1" placeholder="Add a comment..." maxlength="120">
-            <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded">Post</button>
-          </form>
-        </div>
-      </div>
-      <!-- Blog Post 2 -->
-      <div class="bg-white rounded-xl shadow p-6 blog-post-card">
-        <h2 class="text-2xl font-bold text-blue-700 mb-1">
-          <a class="post-title-link"
-            href="blog-post-2.html"
-            target="_blank" rel="noopener"
-            title="The Power of Automation - Google Search"
-          >The Power of Automation</a>
-        </h2>
-        <div class="text-gray-500 text-sm mb-2">2025-05-15</div>
-        <p class="mb-2">Why automation is the future of business—and how you can get started today.</p>
-        <div class="flex flex-row gap-2 items-center mt-3 mb-2">
-          <button type="button" class="like-btn px-3 py-1 border rounded bg-blue-100 text-blue-900 font-semibold flex items-center gap-1 transition">
+          </span></button>
+</div>
+<div class="comment-section hidden mt-2">
+<ul class="comment-list text-sm mb-2"></ul>
+<form class="comment-form blog-form">
+<input class="comment-input border rounded p-1 flex-1" maxlength="120" placeholder="Add a comment..." type="text"/>
+<button class="ourapp-master-button oa-internal" type="submit"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Post</span></button>
+</form>
+</div>
+</div>
+<!-- Blog Post 2 -->
+<div class="rounded-xl shadow p-6 blog-post-card cosmic-surface">
+<h2 class="text-2xl font-bold text-blue-700 mb-1">
+<a class="ourapp-master-button oa-internal" href="blog-post-2.html" rel="noopener" target="_blank" title="The Power of Automation - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">The Power of Automation</span></a>
+</h2>
+<div class="text-gray-500 text-sm mb-2">2025-05-15</div>
+<p class="mb-2">Why automation is the future of business—and how you can get started today.</p>
+<div class="blog-actions">
+<button class="like-btn ourapp-master-button oa-internal" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">
             👍 <span class="like-count">0</span> Like
-          </button>
-          <button type="button" class="comment-toggle px-3 py-1 border rounded bg-gray-100 text-gray-700 font-semibold flex items-center gap-1 transition">
+          </span></button>
+<button class="comment-toggle ourapp-master-button oa-internal" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">
             💬 Comment
-          </button>
-        </div>
-        <div class="comment-section hidden mt-2">
-          <ul class="comment-list text-sm mb-2"></ul>
-          <form class="comment-form flex items-center gap-2">
-            <input type="text" class="comment-input border rounded p-1 flex-1" placeholder="Add a comment..." maxlength="120">
-            <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded">Post</button>
-          </form>
-        </div>
-      </div>
-      <!-- Add more blog posts as needed below -->
-    </div>
-    <!-- Board section (General blog comments) -->
-    <div class="comment-board-section mt-12 mx-auto max-w-2xl">
-      <h2 class="text-xl font-bold text-blue-700 mb-2">Blog Board</h2>
-      <ul id="board-list" class="comment-list text-base mb-2"></ul>
-      <form id="board-form" class="flex items-center gap-2 mt-2">
-        <input type="text" class="board-input border rounded p-1 flex-1" placeholder="Say something to all readers..." maxlength="160">
-        <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded">Post</button>
-      </form>
-    </div>
-    <!-- Social links section -->
-    <div class="mt-16 mb-10 px-2 text-center">
-      <h2 class="text-xl font-bold text-blue-700 mb-3">Find me everywhere:</h2>
-      <div class="flex flex-wrap justify-center gap-y-2">
-        <a class="badge-link" style="background:#f87171;" href="https://www.youtube.com/@thinktanker1969/posts" target="_blank" rel="noopener">YouTube</a>
-        <a class="badge-link" style="background:#10b981;" href="https://tsaconaspiros.blogspot.com/" target="_blank" rel="noopener">Blogspot</a>
-        <a class="badge-link" style="background:#2563eb;" href="https://www.linkedin.com/in/spiridon-tsakonas-92b383119/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="badge-link" style="background:#a78bfa;" href="https://artist69.wordpress.com/" target="_blank" rel="noopener">WordPress</a>
-        <a class="badge-link" style="background:#2563eb;" href="https://www.facebook.com/profile.php?id=100078889342001" target="_blank" rel="noopener">Facebook</a>
-        <a class="badge-link" style="background:#6d28d9;" href="https://medium.com/@spirostsaconas1969" target="_blank" rel="noopener">Medium</a>
-        <a class="badge-link" style="background:#f472b6;" href="https://www.instagram.com/tsaconaspiros/" target="_blank" rel="noopener">Instagram</a>
-        <a class="badge-link" style="background:#111827;" href="https://x.com/Godsend69si" target="_blank" rel="noopener">X / Twitter</a>
-        <a class="badge-link" style="background:#f59e42;" href="https://www.reddit.com/user/IllustriousDraw50/" target="_blank" rel="noopener">Reddit</a>
-        <a class="badge-link" style="background:#22d3ee;" href="https://soundcloud.com/spyros-tsaconas" target="_blank" rel="noopener">SoundCloud</a>
-        <a class="badge-link" style="background:#eab308;" href="https://gr.pinterest.com/airbender_69/" target="_blank" rel="noopener">Pinterest</a>
-      </div>
-    </div>
-  </main>
-  <footer class="bg-white shadow-inner py-6 text-center text-sm text-gray-500 mt-10">
-    &copy; 2025 Spiros Tsaconas. All rights reserved.
+          </span></button>
+</div>
+<div class="comment-section hidden mt-2">
+<ul class="comment-list text-sm mb-2"></ul>
+<form class="comment-form blog-form">
+<input class="comment-input border rounded p-1 flex-1" maxlength="120" placeholder="Add a comment..." type="text"/>
+<button class="ourapp-master-button oa-internal" type="submit"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Post</span></button>
+</form>
+</div>
+</div>
+<!-- Add more blog posts as needed below -->
+</div>
+<!-- Board section (General blog comments) -->
+<div class="comment-board-section mt-12 mx-auto max-w-2xl hub-glass">
+<h2 class="text-xl font-bold text-blue-700 mb-2">Blog Board</h2>
+<ul class="comment-list text-base mb-2" id="board-list"></ul>
+<form class="blog-form mt-2" id="board-form">
+<input class="board-input border rounded p-1 flex-1" maxlength="160" placeholder="Say something to all readers..." type="text"/>
+<button class="ourapp-master-button oa-internal" type="submit"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Post</span></button>
+</form>
+</div>
+<!-- Social links section -->
+<div class="mt-16 mb-10 px-2 text-center">
+<h2 class="text-xl font-bold text-blue-700 mb-3">Find me everywhere:</h2>
+<div class="flex flex-wrap justify-center gap-y-2">
+<a class="ourapp-master-button oa-internal" href="https://www.youtube.com/@thinktanker1969/posts" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">YouTube</span></a>
+<a class="ourapp-master-button oa-internal" href="https://tsaconaspiros.blogspot.com/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blogspot</span></a>
+<a class="ourapp-master-button oa-internal" href="https://www.linkedin.com/in/spiridon-tsakonas-92b383119/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">LinkedIn</span></a>
+<a class="ourapp-master-button oa-internal" href="https://artist69.wordpress.com/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">WordPress</span></a>
+<a class="ourapp-master-button oa-internal" href="https://www.facebook.com/profile.php?id=100078889342001" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Facebook</span></a>
+<a class="ourapp-master-button oa-internal" href="https://medium.com/@spirostsaconas1969" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Medium</span></a>
+<a class="ourapp-master-button oa-internal" href="https://www.instagram.com/tsaconaspiros/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Instagram</span></a>
+<a class="ourapp-master-button oa-internal" href="https://x.com/Godsend69si" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">X / Twitter</span></a>
+<a class="ourapp-master-button oa-internal" href="https://www.reddit.com/user/IllustriousDraw50/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Reddit</span></a>
+<a class="ourapp-master-button oa-internal" href="https://soundcloud.com/spyros-tsaconas" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SoundCloud</span></a>
+<a class="ourapp-master-button oa-internal" href="https://gr.pinterest.com/airbender_69/" rel="noopener" target="_blank"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pinterest</span></a>
+</div>
+</div>
+</main>
+<button aria-pressed="false" class="ourapp-master-button oa-internal hub-motion" id="hub-motion" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Atmosphere: OFF — play</span></button><footer class="shadow-inner py-6 text-center text-sm text-gray-500 mt-10 cosmic-footer hub-footer">
+    © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved.
   </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="assets/ourapp-motion.js"></script>
-<script>OURAPP.mount("embers",{color:0xffb347,count:260});</script>
 <!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
-<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
-  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
-  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
-</a>
+<a class="ourapp-master-button oa-internal oa-ecosystem" href="https://lightinthedarksolutions.com/" id="eco-home-return" rel="noopener" target="_blank" title="Return to the Ecosystem"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">ECOSYSTEM</span></a>
 <!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
 </body>
 </html>

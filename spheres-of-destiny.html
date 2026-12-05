@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>SPHERES OF DESTINY | OurApp</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <style>
+<meta charset="utf-8"/>
+<title>SPHERES OF DESTINY | THE LIGHT HUB</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style>
     html, body {
       min-height: 100%;
       margin: 0;
@@ -15,7 +15,7 @@
     }
     body {
       background: radial-gradient(ellipse at 50% 10%, #12214f 0%, #233a6b 55%, #151e2e 100%);
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: system-ui, Arial, sans-serif;
       min-height: 100vh;
       color: #fff;
       overflow-x: hidden;
@@ -47,12 +47,14 @@
     nav a.logo {
       font-size: 1.8rem;
       color: #60a5fa;
-      font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+      font-family: system-ui, Arial, sans-serif;
       text-shadow: 0 2px 32px #3b82f6cc;
       letter-spacing: .09em;
       margin-right: 2rem;
     }
     main {
+      position: relative;
+      z-index: 20;
       min-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -62,7 +64,7 @@
       padding-bottom: 3rem;
     }
     .headline-link {
-      font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+      font-family: system-ui, Arial, sans-serif;
       font-size: clamp(2.7rem, 6vw, 4.8rem);
       font-weight: 900;
       letter-spacing: .08em;
@@ -154,59 +156,51 @@
       z-index: 10;
     }
   </style>
-</head>
-<body>
-  <nav>
-    <a href="index.html" class="logo">OurApp</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="features.html">Features</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="about-us.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="blog.html">Blog</a>
-    <a href="best-practices.html">Best Practices</a>
-    <a href="spheres-of-destiny.html" class="active">SPHERES OF DESTINY</a>
-    <a href="earth-in-motion.html" title="EARTH IN MOTION">EARTH IN MOTION</a>
-  </nav>
-  <main>
-    <a class="headline-link"
-      href="spheres-of-destiny.html"
-      target="_blank"
-      rel="noopener"
-      title="SPHERES OF DESTINY - a philosophical concept about destiny and the universe"
-    >SPHERES OF DESTINY</a>
-    <div class="subtitle">
-      <a
-        class="subtitle-link"
-        href="spheres-of-destiny.html"
-        target="_blank"
-        rel="noopener"
-        title="Witness three spheres, three visions, one destiny, knowledge, and partnership with AI."
-      >Witness three spheres, three visions, one destiny, knowledge, and partnership with AI.</a>
-    </div>
-    <div class="spheres-cosmos">
-      <a href="planet-earth.html" target="_blank" rel="noopener">
-        <img class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 03_57_47 AM.png" alt="Earth sphere">
-      </a>
-      <a href="guides.html#responsible-ai" target="_blank" rel="noopener">
-        <img class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 04_12_22 AM.png" alt="Knowledge sphere">
-      </a>
-      <a href="guides.html#responsible-ai" target="_blank" rel="noopener">
-        <img class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 04_39_35 AM.png" alt="AI Network sphere">
-      </a>
-    </div>
-  </main>
-  <footer>
-    &copy; 2025 Spiros Tsaconas. All rights reserved.
+<link href="assets/ourapp-master-button.css" rel="stylesheet"/>
+<link href="assets/ourapp-navigation-mount.css" rel="stylesheet"/>
+<link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
+<link href="assets/ourapp-fluid.css" rel="stylesheet"/>
+<script defer="" src="assets/ourapp-activation.js"></script>
+<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><link href="assets/light-hub-spheres.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script></head>
+<body class="light-hub-page hub-orbit" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
+<nav class="oa-nav-layout">
+<a class="ourapp-master-button oa-internal" href="index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">THE LIGHT HUB</span></a>
+<a class="ourapp-master-button oa-internal" href="dashboard.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Dashboard</span></a>
+<a class="ourapp-master-button oa-internal" href="features.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Features</span></a>
+<a class="ourapp-master-button oa-internal" href="pricing.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pricing</span></a>
+<a class="ourapp-master-button oa-internal" href="about-us.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About</span></a>
+<a class="ourapp-master-button oa-internal" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact</span></a>
+<a class="ourapp-master-button oa-internal" href="blog.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blog</span></a>
+<a class="ourapp-master-button oa-internal" href="best-practices.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Best Practices</span></a>
+<a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a>
+<a class="ourapp-master-button oa-internal" href="earth-in-motion.html" title="EARTH IN MOTION"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">EARTH IN MOTION</span></a>
+<a class="ourapp-master-button oa-internal" href="sovereign-compass/index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SOVEREIGN COMPASS</span></a>
+</nav>
+<main>
+<a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html" rel="noopener" target="_blank" title="SPHERES OF DESTINY - a philosophical concept about destiny and the universe"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a>
+<div class="subtitle">
+<a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html" rel="noopener" target="_blank" title="Witness three spheres, three visions, one destiny, knowledge, and partnership with AI."><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Witness three spheres, three visions, one destiny, knowledge, and partnership with AI.</span></a>
+</div>
+<div class="spheres-cosmos">
+<a aria-label="Explore Earth" href="sphere-earth.html">
+<img alt="Earth sphere" class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 03_57_47 AM.png"/>
+<span class="sphere-caption">Earth</span></a>
+<a aria-label="Explore Knowledge" href="sphere-knowledge.html">
+<img alt="Knowledge sphere" class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 04_12_22 AM.png"/>
+<span class="sphere-caption">Knowledge</span></a>
+<a aria-label="Explore AI Partnership" href="sphere-ai-partnership.html">
+<img alt="AI Network sphere" class="sphere-img-clean" src="assets/ChatGPT Image Jul 5, 2025, 04_39_35 AM.png"/>
+<span class="sphere-caption">AI Partnership</span></a>
+</div>
+</main>
+<button aria-pressed="false" class="ourapp-master-button oa-internal hub-motion" id="hub-motion" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Atmosphere: OFF — play</span></button><footer class="hub-footer">
+    © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved.
   </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/ourapp-motion.js"></script>
 <script>OURAPP.mount("globe",{core:0x0a0a2a,wire:0x7c3aed,dot:0xfbbf24,ring:0x60a5fa});</script>
 <!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
-<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
-  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
-  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
-</a>
+<a class="ourapp-master-button oa-internal oa-ecosystem" href="https://lightinthedarksolutions.com/" id="eco-home-return" rel="noopener" target="_blank" title="Return to the Ecosystem"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">ECOSYSTEM</span></a>
 <!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
 </body>
 </html>

@@ -1,0 +1,45 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Mounting layer: uniform contrast and placement, no legacy styles on the face. */
+html body .ourapp-master-button.ourapp-master-button {
+  display:inline-flex; flex:0 0 132px; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:12px; width:132px; max-width:100%; min-width:0;
+  height:auto; min-height:124px; padding:8px 4px 4px; margin:0;
+  border:0; border-radius:12px; background:none; box-shadow:none;
+  color:#e6edf0; font:600 12px/1.35 system-ui,sans-serif; letter-spacing:.035em;
+  text-decoration:none; text-align:center; text-shadow:none; transform:none;
+  opacity:1; vertical-align:top; position:relative; inset:auto;
+}
+html body .ourapp-master-button.ourapp-master-button .oa-label {
+  color:#e6edf0; background:#252e34; border-radius:5px; padding:3px 6px;
+  max-width:100%; overflow-wrap:anywhere; text-align:center;
+  font:600 12px/1.35 system-ui,sans-serif; letter-spacing:.035em;
+}
+.oa-nav-layout, .oa-control-row {
+  box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:flex-start;
+  justify-content:center; gap:12px 8px; max-width:100%; min-width:0;
+}
+html body nav.oa-nav-layout {width:100%; max-width:100%; flex-wrap:wrap; gap:12px 8px; padding:14px 8px; justify-content:center;}
+.oa-control-row {position:relative; z-index:2; width:100%; padding:16px 8px;}
+html body a.oa-ecosystem.ourapp-master-button {align-self:center; display:flex; margin:12px auto; position:relative; z-index:2;}
+/* Preserve the legacy mobile menu toggle; fit the larger native links into its panel. */
+nav.oa-nav-layout ul.nav-links {flex-wrap:wrap;justify-content:center;max-width:100%;min-width:0;padding:0;margin:0;gap:8px;}
+nav.oa-nav-layout ul.nav-links li {margin:0;list-style:none;}
+@media (max-width:600px) {
+  nav.oa-nav-layout ul.nav-links.showing {box-sizing:border-box;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;max-height:65dvh;overflow-y:auto;padding:8px 4px;gap:8px 2px;}
+}
+@media (max-width:480px) {html body nav.oa-nav-layout,.oa-control-row {padding:8px 4px;gap:8px 2px;}}
+@media (forced-colors:active) {html body .ourapp-master-button.ourapp-master-button .oa-label {color:LinkText;background:Canvas;}}
+/* Action controls retain their native element and original event selectors. */
+html body .ourapp-master-button.ourapp-master-button { float:none; flex-shrink:0; filter:none; }
+html body button.ourapp-master-button.ourapp-master-button { appearance:none; -webkit-appearance:none; }
+html body .ourapp-master-button.ourapp-master-button .oa-well { margin:0; padding:0; display:block; }
+html body .ourapp-master-button.ourapp-master-button .oa-face { margin:0; padding:0; display:block; width:auto;height:auto; }
+html body .ourapp-master-button.ourapp-master-button .oa-label { margin:0; height:auto; width:auto; }
+html body .ourapp-master-button.ourapp-master-button .oa-label span { margin:0; font:inherit; color:inherit; }
+html body summary.ourapp-master-button.ourapp-master-button { list-style:none; }
+html body summary.ourapp-master-button.ourapp-master-button::-webkit-details-marker {display:none;}
+html body #mobile-menu.ourapp-master-button {display:none;}
+@media(max-width:600px){html body #mobile-menu.ourapp-master-button {display:inline-flex;}}
+html body #orrery-exit.ourapp-master-button {position:fixed;top:14px;right:16px;left:auto;bottom:auto;z-index:10001;}
+html body .ourapp-master-button:disabled {opacity:.55;cursor:not-allowed;}
+html body .oa-ecosystem.ourapp-master-button {position:relative; margin:12px auto; display:flex;}

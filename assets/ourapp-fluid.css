@@ -1,0 +1,19 @@
+/* © 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved. */
+/* Shared surfaces and native cross-document transitions; no routing interception. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: oa-page-out 200ms cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(root) { animation: oa-page-in 300ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes oa-page-out { from {opacity:1} to {opacity:0} }
+@keyframes oa-page-in { from {opacity:0} to {opacity:1} }
+html body nav.oa-nav-layout { background:#17263a; color:#e7eef9; border:1px solid #536e9170; border-radius:14px; box-shadow:0 6px 20px #07132355; box-sizing:border-box; }
+html body .ourapp-master-button.oa-internal .oa-label { background:#182d48; color:#e4f0ff; }
+html body .bottom-links-bar { box-sizing:border-box; width:100%; flex-wrap:wrap; gap:12px; background:#17263a; }
+html body .ourapp-master-button.oa-internal { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+ @view-transition {navigation:none;}
+ ::view-transition-old(root),::view-transition-new(root) {animation:none!important;}
+}
+
+html body .ourapp-master-button.oa-text-link {--oa-disk:44px;display:inline-flex;flex:0 1 auto;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:auto;min-height:54px;padding:4px 6px;max-width:100%;vertical-align:middle;}
+html body .ourapp-master-button.oa-text-link .oa-label {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+html body .ourapp-master-button.oa-text-link.oa-internal .oa-face {inset:6px;}

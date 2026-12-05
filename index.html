@@ -1,14 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>About | OurApp</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Pinterest Domain Verification -->
-  <meta name="p:domain_verify" content="1033c913ade9415866aadac732e11e97"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
+<meta charset="utf-8"/>
+<title>THE LIGHT HUB — Home</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- Pinterest Domain Verification -->
+<meta content="1033c913ade9415866aadac732e11e97" name="p:domain_verify"/>
+<style>
     body {
       background: none !important;
     }
@@ -131,7 +131,7 @@
       margin-right: auto;
     }
   </style>
-  <script>
+<script>
     document.addEventListener('DOMContentLoaded', function() {
       // Like Button Logic
       document.querySelectorAll('.like-btn').forEach(function(btn) {
@@ -174,90 +174,102 @@
       });
     });
   </script>
+<link href="assets/ourapp-master-button.css" rel="stylesheet"/>
+<link href="assets/ourapp-navigation-mount.css" rel="stylesheet"/>
+<link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
+<link href="assets/ourapp-fluid.css" rel="stylesheet"/>
+<script defer="" src="assets/ourapp-activation.js"></script>
+<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script>
+<style>
+html body.cosmic-page nav.oa-nav-layout {
+    background: #07132114 !important;
+    backdrop-filter: none !important;
+}
+.sovereign-sidebar {
+    position: fixed;
+    top: 28%;
+    left: 12px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 120px;
+    padding: 12px 4px;
+    background: #07132114;
+    border: 1px solid #536e9170;
+    border-radius: 14px;
+}
+html body .sovereign-sidebar .ourapp-master-button.ourapp-master-button {
+    --oa-disk: 52px;
+    flex: 0 0 auto;
+    width: 108px;
+    min-height: 90px;
+    gap: 8px;
+}
+@media(max-width: 1200px) {
+    .sovereign-sidebar {
+position: relative;
+top: auto;
+left: auto;
+flex-direction: row;
+justify-content: center;
+width: fit-content;
+max-width: 100%;
+margin: 8px auto;
+    }
+}
+</style>
 </head>
-<body class="bg-gray-50 min-h-screen flex flex-col relative overflow-x-hidden">
-  <!-- Clickable background image, covers everything -->
-  <a
-    href="about.html"
-    target="_blank"
-    rel="noopener"
-    aria-label="Nucleic Acid images on iStock"
-    class="bg-clickable"
-    tabindex="-1"
-    style="outline:none;"
-  ></a>
+<body class="bg-gray-50 min-h-screen flex flex-col relative overflow-x-hidden cosmic-page light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="cosmic-backdrop hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
+<!-- Clickable background image, covers everything -->
+<a aria-label="Nucleic Acid images on iStock" class="bg-clickable" href="about.html" rel="noopener" style="outline:none;" tabindex="-1" target="_blank"></a>
+<!-- Navigation with white border -->
+<nav class="bg-white shadow p-4 flex gap-6 items-center main-content-z white-nav-border mt-3 mx-auto max-w-5xl oa-nav-layout" style="position:relative;">
+<a class="ourapp-master-button" href="index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">THE LIGHT HUB</span></a>
+<a class="ourapp-master-button" href="dashboard.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Dashboard</span></a>
+<a class="ourapp-master-button" href="features.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Features</span></a>
+<a class="ourapp-master-button" href="pricing.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pricing</span></a>
+<a class="ourapp-master-button" href="about-us.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About</span></a>
+<a class="ourapp-master-button" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact</span></a>
+<a class="ourapp-master-button" href="blog.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blog</span></a>
+<a class="ourapp-master-button" href="best-practices.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Best Practices</span></a>
+<a class="ourapp-master-button" href="spheres-of-destiny.html" title="SPHERES OF DESTINY"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a>
+<a class="ourapp-master-button" href="earth-in-motion.html" title="EARTH IN MOTION"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">EARTH IN MOTION</span></a>
 
-  <!-- Navigation with white border -->
-  <nav class="bg-white shadow p-4 flex gap-6 items-center main-content-z white-nav-border mt-3 mx-auto max-w-5xl" style="position:relative;">
-    <a href="index.html" class="font-bold text-2xl text-blue-700">OurApp</a>
-    <a href="dashboard.html" class="text-gray-800 hover:text-blue-600">Dashboard</a>
-    <a href="features.html" class="text-gray-800 hover:text-blue-600">Features</a>
-    <a href="pricing.html" class="text-gray-800 hover:text-blue-600">Pricing</a>
-    <a href="about-us.html" class="text-gray-800 hover:text-blue-600 font-bold underline underline-offset-4">About</a>
-    <a href="contact.html" class="text-gray-800 hover:text-blue-600">Contact</a>
-    <a href="blog.html" class="text-gray-800 hover:text-blue-600">Blog</a>
-    <a href="best-practices.html" class="text-gray-800 hover:text-blue-600">Best Practices</a>
-    <a href="spheres-of-destiny.html" class="spheres-highlight" title="SPHERES OF DESTINY">SPHERES OF DESTINY</a>
-    <a href="earth-in-motion.html" class="earth-highlight" title="EARTH IN MOTION">EARTH IN MOTION</a>
-  </nav>
-
-  <main class="main-content-z flex-grow flex flex-col items-center justify-center text-center">
-    <!-- ENHANCED: Main headline and subtitle -->
-    <div class="main-headline">
-      Welcome to OurApp
+</nav><aside class="sovereign-sidebar" aria-label="Sovereign tools"><a class="ourapp-master-button oa-internal" href="sovereign-compass/index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SOVEREIGN COMPASS</span></a><a class="ourapp-master-button oa-internal" href="sovereign-ai-bridge.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SOVEREIGN AI BRIDGE</span></a></aside>
+<main class="main-content-z flex-grow flex flex-col items-center justify-center text-center">
+<!-- ENHANCED: Main headline and subtitle -->
+<div class="main-headline">
+      Welcome to THE LIGHT HUB
     </div>
-    <div class="main-subtitle tilt3d" data-tilt>
+<div class="main-subtitle tilt3d" data-tilt="">
       Discover next-generation features, best practices, and philosophical journeys into knowledge, destiny, the Earth, and the power of AI.
     </div>
-    <!-- Main call-to-action headline links -->
-    <a class="headline-link-main"
-      href="spheres-of-destiny.html"
-      title="Go to SPHERES OF DESTINY"
-    >Explore SPHERES OF DESTINY &rarr;</a>
-    <a class="headline-link-earth"
-      href="earth-in-motion.html"
-      title="Go to EARTH IN MOTION"
-    >See EARTH IN MOTION &rarr;</a>
-
-    <!-- ENHANCED: Clickable About OurApp -->
-    <h1 class="text-4xl font-extrabold text-blue-800 mt-12 mb-6">
-      <a
-        href="tools.html"
-        target="_blank"
-        rel="noopener"
-        class="clickable-headline"
-        title="Search: Best apps in the world"
-      >About OurApp</a>
-    </h1>
-    <p class="mb-8 white-welcome max-w-2xl mx-auto tilt3d" data-tilt>
-      Welcome! OurApp helps you choose the best tools for your business or project. Click any solution below for clear answers, recommendations, and links to expert resources—so you always find what you need.
+<!-- Main call-to-action headline links -->
+<a class="ourapp-master-button" href="spheres-of-destiny.html" title="Go to SPHERES OF DESTINY"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Explore SPHERES OF DESTINY →</span></a>
+<a class="ourapp-master-button" href="earth-in-motion.html" title="Go to EARTH IN MOTION"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">See EARTH IN MOTION →</span></a>
+<!-- ENHANCED: Clickable About THE LIGHT HUB -->
+<h1 class="text-4xl font-extrabold text-blue-800 mt-12 mb-6">
+<a class="ourapp-master-button" href="tools.html" rel="noopener" target="_blank" title="Search: Best apps in the world"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About THE LIGHT HUB</span></a>
+</h1>
+<p class="mb-8 white-welcome max-w-2xl mx-auto tilt3d" data-tilt="">
+      Welcome! THE LIGHT HUB helps you choose the best tools for your business or project. Click any solution below for clear answers, recommendations, and links to expert resources—so you always find what you need.
     </p>
-    <div class="w-full max-w-3xl bg-white rounded-xl shadow p-6 text-left mb-10">
-      <!-- =======================
+<div class="w-full max-w-3xl rounded-xl shadow p-6 text-left mb-10 cosmic-surface cosmic-home-solution">
+<!-- =======================
            MONITORING
       ======================== -->
-      <!-- ENHANCED: Clickable Real-Time Monitoring Solutions -->
-      <h2 class="text-2xl font-bold mb-4">
-        <a
-          href="tools.html#monitoring"
-          target="_blank"
-          rel="noopener"
-          class="clickable-section-title"
-          title="Search: World's best Real-Time Monitoring Solutions"
-        >Real-Time Monitoring Solutions</a>
-      </h2>
-      <!-- The rest of your file is unchanged -->
-      <!-- ... (all original content follows as you sent it) ... -->
-    </div>
-  </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="assets/ourapp-motion.js"></script>
-<script>OURAPP.mount("network",{dot:0x2563eb,line:0x60a5fa,count:100});</script>
+<!-- ENHANCED: Clickable Real-Time Monitoring Solutions -->
+<h2 class="text-2xl font-bold mb-4">
+<a class="ourapp-master-button" href="tools.html#monitoring" rel="noopener" target="_blank" title="Search: World's best Real-Time Monitoring Solutions"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Real-Time Monitoring Solutions</span></a>
+</h2>
+<!-- The rest of your file is unchanged -->
+<!-- ... (all original content follows as you sent it) ... -->
+</div>
+</main>
 <!-- ===== ECOSYSTEM HOME RETURN BADGE (c) 2026 Spiridon Tsakonas - Light in the Dark Solutions ===== -->
-<a id="eco-home-return" href="https://litd.theguardiansofthedeep.com/" target="_blank" rel="noopener" title="Return to the Ecosystem" style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;align-items:center;gap:8px;text-decoration:none;background:radial-gradient(circle at 50% 42%,#1a2747 0%,#0e1830 60%,#05070f 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8);font-family:Georgia,serif;transition:transform .3s,box-shadow .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(0,0,0,.65),inset 0 0 16px 3px rgba(0,0,0,.6),0 0 16px rgba(212,175,55,.45)';this.style.borderColor='rgba(212,175,55,.9)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.55),inset 0 0 18px 4px rgba(0,0,0,.8)';this.style.borderColor='rgba(212,175,55,.55)';">
-  <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><path d="M32 8 10 28h6v26h12V38h8v16h12V28h6z" fill="none" stroke="#d4af37" stroke-width="3.5" stroke-linejoin="round"/></svg>
-  <span style="color:#d4af37;font-size:.72rem;font-weight:700;letter-spacing:.12em;">ECOSYSTEM</span>
-</a>
+<a class="ourapp-master-button oa-ecosystem" href="https://lightinthedarksolutions.com/" id="eco-home-return" rel="noopener" target="_blank" title="Return to the Ecosystem"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">ECOSYSTEM</span></a>
 <!-- ===== END ECOSYSTEM HOME RETURN BADGE ===== -->
-</body>
+<button aria-pressed="false" class="ourapp-master-button oa-internal hub-motion" id="hub-motion" type="button"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Atmosphere: OFF — play</span></button><footer class="cosmic-footer hub-footer">© 2026 Spiridon Tsakonas (Cyrus Nash) — Light in the Dark Solutions — All Rights Reserved.</footer></body>
 </html>
