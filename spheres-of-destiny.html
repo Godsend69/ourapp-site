@@ -191,58 +191,77 @@
 <script src="assets/ourapp-motion.js"></script>
 <script id="hub-gate-depth">
 /* (c) 2026 Spiridon Tsakonas (Cyrus Nash) - Light in the Dark Solutions - All Rights Reserved. */
-/* Page-local depth plane, traced in the original 1280 x 720 artwork.
-   The shared planet renderer, trajectory, rotation and perspective are unchanged. */
+/* Architectural depth compositor: the original gate silhouette on the far
+   branch; the same silhouette minus the exit pier on the near branch.
+   The motion engine owns the branch, position, perspective and rotation. */
 (()=>{'use strict';
  const atmosphere=document.querySelector('.hub-atmosphere');
  const video=document.getElementById('hub-video');
  if(!atmosphere||!video||!CSS.supports('clip-path','path(evenodd, "M0 0 L10 0 L10 10 Z")'))return;
- // Foreground gate outline; the open doorway is intentionally excluded.
- const stone=[[104,458],[96,411],[98,241],[103,191],[120,157],[136,125],[162,104],[190,91],[215,85],[237,71],[252,60],[267,79],[287,102],[310,126],[333,156],[349,193],[355,133],[372,110],[379,211],[392,230],[395,265],[405,273],[414,336],[415,413],[421,447],[392,470],[305,470],[305,444],[307,303],[303,283],[295,260],[283,242],[265,224],[247,211],[232,216],[218,226],[205,242],[197,261],[192,286],[192,418],[193,457],[190,471],[141,471],[141,457]];
- let stage=null, projected=[], previous='';
+ const crown=[[104,458],[96,411],[98,241],[103,191],[120,157],[136,125],[162,104],[190,91],[215,85],[237,71],[252,60],[267,79],[287,102],[310,126],[333,156],[349,193],[355,133],[372,110],[379,211],[392,230],[395,265],[405,273]];
+ const exitPier=[[414,336],[415,413],[421,447],[392,470],[305,470],[305,444]];
+ const doorway=[[307,303],[303,283],[295,260],[283,242],[265,224],[247,211],[232,216],[218,226],[205,242],[197,261],[192,286],[192,418],[193,457],[190,471],[141,471],[141,457]];
+ const farSilhouette=[...crown,...exitPier,...doorway];
+ // The near contour ends the outer right edge at the same height as
+ // the doorway's springline. Its intersection is on the original edge.
+ const springline=doorway[0][1];
+ const outer=crown[crown.length-1], lower=exitPier[0];
+ const cut=[outer[0]+(lower[0]-outer[0])*(springline-outer[1])/(lower[1]-outer[1]),springline];
+ const nearSilhouette=[...crown,cut,...doorway];
  const cover=(w,h)=>{const s=Math.max(w/1280,h/720);return {s,x:(w-1280*s)/2,y:(h-720*s)/2};};
- function points(){
+ function project(outline){
    if(document.body.dataset.hubMode==='video'){
      const r=video.getBoundingClientRect(),c=cover(r.width,r.height);
-     return stone.map(([x,y])=>[r.left+c.x+x*c.s,r.top+c.y+y*c.s]);
+     return outline.map(([x,y])=>[r.left+c.x+x*c.s,r.top+c.y+y*c.s]);
    }
-   // The ambient fallback has a moving ::before image. Match its actual
-   // cover crop, transform origin and animated transform rather than guessing.
    const r=atmosphere.getBoundingClientRect(),p=getComputedStyle(atmosphere,'::before');
    const w=parseFloat(p.width),h=parseFloat(p.height),l=parseFloat(p.left),t=parseFloat(p.top);
    const [ox,oy]=p.transformOrigin.split(' ').map(parseFloat);
    if(![w,h,l,t,ox,oy].every(Number.isFinite)||w<=0||h<=0)return [];
    const c=cover(w,h),m=new DOMMatrix(p.transform==='none'?undefined:p.transform);
-   return stone.map(([x,y])=>{const v=m.transformPoint(new DOMPoint(c.x+x*c.s-ox,c.y+y*c.s-oy));return [r.left+l+ox+v.x,r.top+t+oy+v.y];});
+   return outline.map(([x,y])=>{const v=m.transformPoint(new DOMPoint(c.x+x*c.s-ox,c.y+y*c.s-oy));return [r.left+l+ox+v.x,r.top+t+oy+v.y];});
  }
+ let stage=null,active=[],last='';
  function update(){
    const current=document.getElementById('ourapp-scene');
-   if(current!==stage){stage=current;previous='';}
-   projected=[];
-   if(stage&&!document.body.classList.contains('orrery-big'))projected=points();
-   if(stage){
-     const f=n=>n.toFixed(2),r=stage.getBoundingClientRect();
-     const polygon=projected.map(([x,y])=>`${f(x-r.left)} ${f(y-r.top)}`).join(' L');
-     const clip=polygon?`path(evenodd, "M0 0 H${f(r.width)} V${f(r.height)} H0 Z M${polygon} Z")`:'none';
-     if(clip!==previous){stage.style.clipPath=clip;previous=clip;}
-   }
-   requestAnimationFrame(update);
+   if(current!==stage){stage=current;last='';}
+   active=[];
+   if(!stage)return;
+   // The existing engine writes 0 for negative depth and 50 for positive
+   // depth from the same frame's cosine. No second clock or guessed phase.
+   const expanded=document.body.classList.contains('orrery-big');
+   if(!expanded)active=project(stage.style.getPropertyValue('z-index')==='50'?nearSilhouette:farSilhouette);
+   const r=stage.getBoundingClientRect(), f=n=>n.toFixed(2);
+   const polygon=active.map(([x,y])=>`${f(x-r.left)} ${f(y-r.top)}`).join(' L');
+   const clip=polygon?`path(evenodd, "M0 0 H${f(r.width)} V${f(r.height)} H0 Z M${polygon} Z")`:'none';
+   if(clip!==last){last=clip;stage.style.clipPath=clip;}
  }
  function covered(x,y){
    let inside=false;
-   for(let i=0,j=projected.length-1;i<projected.length;j=i++){
-     const [a,b]=projected[i],[c,d]=projected[j];
+   for(let i=0,j=active.length-1;i<active.length;j=i++){
+     const [a,b]=active[i],[c,d]=active[j];
      if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
    }
    return inside;
  }
- // Registered before the motion engine mounts: a concealed part of Earth
- // must not open Google Earth. Native links and buttons remain untouched.
+ // Update after the engine's same-frame style mutation, and continuously
+ // reproject as the atmospheric artwork changes its cover crop or transform.
+ const observer=new MutationObserver(records=>{
+   if(records.some(r=>r.target===stage||r.target===document.body))update();
+ });
+ observer.observe(document.body,{attributes:true,attributeFilter:['class','data-hub-mode']});
+ let watched=null;
+ function frame(){
+   update();
+   if(stage&&stage!==watched){watched=stage;observer.observe(stage,{attributes:true,attributeFilter:['style']});}
+   requestAnimationFrame(frame);
+ }
  window.addEventListener('click',e=>{
    if(e.button!==0||e.target.closest?.('a,button,input,textarea,select,label,[contenteditable]'))return;
+   update();
    if(covered(e.clientX,e.clientY))e.stopImmediatePropagation();
  });
- requestAnimationFrame(update);
+ requestAnimationFrame(frame);
 })();
 </script>
 <script>OURAPP.mount("globe",{core:0x0a0a2a,wire:0x7c3aed,dot:0xfbbf24,ring:0x60a5fa});</script>
