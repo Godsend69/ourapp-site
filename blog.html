@@ -127,31 +127,23 @@
 <link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
 <link href="assets/ourapp-fluid.css" rel="stylesheet"/>
 <script defer="" src="assets/ourapp-activation.js"></script>
-<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script></head>
-<body class="bg-pink-50 min-h-screen flex flex-col light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
+<link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script><link rel="stylesheet" href="assets/hub-primary-nav.css">
+<link rel="stylesheet" href="assets/hub-three-realms.css">
+</head>
+<body data-hub-realm="silver" class="bg-pink-50 min-h-screen flex flex-col light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><nav id="hub-primary-nav" class="hub-primary-nav" aria-label="THE LIGHT HUB main navigation"><a class="ourapp-master-button oa-gold" href="index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">THE LIGHT HUB</span></a><a class="ourapp-master-button" href="dashboard.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Dashboard</span></a><a class="ourapp-master-button" href="features.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Features</span></a><a class="ourapp-master-button" href="pricing.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pricing</span></a><a class="ourapp-master-button" href="about-us.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About</span></a><a class="ourapp-master-button" href="install-as-app.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Install as App</span></a><a class="ourapp-master-button" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact</span></a><a class="ourapp-master-button" href="blog.html" aria-current="page"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blog</span></a><a class="ourapp-master-button" href="best-practices.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Best Practices</span></a><a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a><a class="ourapp-master-button oa-internal" href="earth-in-motion.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">EARTH IN MOTION</span></a><a class="ourapp-master-button oa-gold" href="https://theguardiansofthedeep.com/static/landing.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">DANGER ZONE</span></a></nav>
+<div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-silver.webp" preload="metadata" src="assets/cosmic-mist-silver.mp4" tabindex="-1"></video><div class="hub-smoke-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 <!-- Navbar -->
-<nav class="bg-white shadow p-4 flex gap-6 items-center oa-nav-layout">
-<a class="ourapp-master-button oa-internal" href="index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">THE LIGHT HUB</span></a>
-<a class="ourapp-master-button oa-internal" href="dashboard.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Dashboard</span></a>
-<a class="ourapp-master-button oa-internal" href="features.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Features</span></a>
-<a class="ourapp-master-button oa-internal" href="pricing.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Pricing</span></a>
-<a class="ourapp-master-button oa-internal" href="about-us.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">About</span></a>
-<a class="ourapp-master-button oa-internal" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Contact</span></a>
-<a class="ourapp-master-button oa-internal" href="blog.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Blog</span></a>
-<a class="ourapp-master-button oa-internal" href="best-practices.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Best Practices</span></a>
-<a class="ourapp-master-button oa-internal" href="spheres-of-destiny.html" title="SPHERES OF DESTINY"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SPHERES OF DESTINY</span></a>
-<a class="ourapp-master-button oa-internal" href="earth-in-motion.html" title="EARTH IN MOTION"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">EARTH IN MOTION</span></a>
-</nav>
+
 <!-- Blog main content -->
 <main class="blog-main">
 <h1 class="text-4xl font-extrabold text-blue-800 text-center mb-2">
-<a class="ourapp-master-button oa-internal" href="tools.html#free-software" rel="noopener" target="_blank" title="Free Software Foundation"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Free Software</span></a>
+<a class="ourapp-master-button" href="tools.html#free-software" rel="noopener" target="_blank" title="Free Software Foundation"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Free Software</span></a>
 </h1>
 <div class="blog-grid">
 <!-- Blog Post 1 -->
 <div class="rounded-xl shadow p-6 blog-post-card cosmic-surface">
 <h2 class="text-2xl font-bold text-blue-700 mb-1">
-<a class="ourapp-master-button oa-internal" href="blog-post-1.html" rel="noopener" target="_blank" title="Launching THE LIGHT HUB 2.0 - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Launching THE LIGHT HUB 2.0 🚀</span></a>
+<a class="ourapp-master-button" href="blog-post-1.html" rel="noopener" target="_blank" title="Launching THE LIGHT HUB 2.0 - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">Launching THE LIGHT HUB 2.0 🚀</span></a>
 </h2>
 <div class="text-gray-500 text-sm mb-2">2025-06-01</div>
 <p class="mb-2">Discover what's new in THE LIGHT HUB 2.0: enhanced analytics, better security, and more!</p>
@@ -174,7 +166,7 @@
 <!-- Blog Post 2 -->
 <div class="rounded-xl shadow p-6 blog-post-card cosmic-surface">
 <h2 class="text-2xl font-bold text-blue-700 mb-1">
-<a class="ourapp-master-button oa-internal" href="blog-post-2.html" rel="noopener" target="_blank" title="The Power of Automation - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">The Power of Automation</span></a>
+<a class="ourapp-master-button" href="blog-post-2.html" rel="noopener" target="_blank" title="The Power of Automation - Google Search"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">The Power of Automation</span></a>
 </h2>
 <div class="text-gray-500 text-sm mb-2">2025-05-15</div>
 <p class="mb-2">Why automation is the future of business—and how you can get started today.</p>

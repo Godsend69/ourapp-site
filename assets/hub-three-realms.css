@@ -1,0 +1,42 @@
+/* (c) 2026 Spiridon Tsakonas (Cyrus Nash) - Light in the Dark Solutions - All Rights Reserved. */
+/* Three realms: original architecture, destination-matched finish, four independent living smoke layers. */
+body[data-hub-realm=gold]{--realm-scene:url('terrace-gold.webp');--realm-base:#090807;--realm-panel:rgba(15,13,9,.80);--realm-line:#bf9b535e;--realm-accent:#ffe0a0;--realm-text:#f2eee5;--realm-shade:rgba(10,8,5,.31)}
+body[data-hub-realm=silver]{--realm-scene:url('terrace-silver.webp');--realm-base:#08090b;--realm-panel:rgba(16,18,21,.80);--realm-line:#bbc3cd55;--realm-accent:#e0e5eb;--realm-text:#f1f3f5;--realm-shade:rgba(5,7,9,.34)}
+body[data-hub-realm=blue]{--realm-scene:url('terrace-poster.webp');--realm-base:#030913;--realm-panel:rgba(5,14,26,.76);--realm-line:#719dc54a;--realm-accent:#b7dfff;--realm-text:#eef4fb;--realm-shade:rgba(2,8,17,.42)}
+html body.light-hub-page[data-hub-realm]{background:var(--realm-base)!important;color:var(--realm-text);isolation:isolate;}
+html body.light-hub-page[data-hub-realm] .hub-atmosphere{background:var(--realm-base) var(--realm-scene) center/cover no-repeat!important;}
+html body.light-hub-page[data-hub-realm] .hub-atmosphere::before{background:var(--realm-scene) center/cover no-repeat!important;}
+html body.light-hub-page[data-hub-realm] .hub-atmosphere::after{background:linear-gradient(180deg,var(--realm-shade),rgba(0,0,0,.49));z-index:2;}
+html body.light-hub-page.hub-orbit[data-hub-realm] .hub-atmosphere::after{background:linear-gradient(180deg,var(--realm-shade),rgba(0,0,0,.68));}
+html body[data-hub-realm] nav.hub-primary-nav#hub-primary-nav{background:var(--realm-panel);border-color:var(--realm-line);}
+html body.light-hub-page[data-hub-realm]:not([data-hub-realm=blue]) :is(.cosmic-surface,.hub-glass,article.card){background:var(--realm-panel)!important;border-color:var(--realm-line)!important;color:var(--realm-text)!important;}
+html body.light-hub-page[data-hub-realm]:not([data-hub-realm=blue]) :is(.text-blue-700,.text-blue-800,.text-blue-900),html body.light-hub-page[data-hub-realm]:not([data-hub-realm=blue]) a:not(.ourapp-master-button){color:var(--realm-accent)!important;}
+html body.light-hub-page[data-hub-realm=gold] :is(h1,h2,h3){color:var(--realm-accent);}
+html body.light-hub-page[data-hub-realm] :is(textarea,select,input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])){background-color:var(--realm-base);color:var(--realm-text);border-color:var(--realm-line);}
+html body.light-hub-page[data-hub-realm] footer.hub-footer{background:linear-gradient(180deg,transparent,var(--realm-base))!important;color:var(--realm-text)!important;}
+/* Smoke is behind all content, never receives input, and is clipped to the viewport. */
+.hub-smoke-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;isolation:isolate;}
+.hub-atmosphere>.hub-smoke-field{position:absolute;z-index:3;}
+.hub-smoke-field i{position:absolute;width:clamp(300px,72vw,1300px);height:clamp(180px,40vw,700px);background-position:center;background-size:100% 100%;background-repeat:no-repeat;opacity:.64;will-change:transform,opacity;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-play-state:paused;}
+.hub-smoke-field i:nth-child(1){left:-26%;top:-19%;background-image:url('hub-smoke-1.webp');animation-name:hub-smoke-tl;animation-duration:29s;animation-delay:-8s;}
+.hub-smoke-field i:nth-child(2){right:-24%;top:-13%;background-image:url('hub-smoke-2.webp');animation-name:hub-smoke-tr;animation-duration:37s;animation-delay:-21s;}
+.hub-smoke-field i:nth-child(3){left:-28%;bottom:-12%;background-image:url('hub-smoke-3.webp');animation-name:hub-smoke-bl;animation-duration:33s;animation-delay:-12s;}
+.hub-smoke-field i:nth-child(4){right:-25%;bottom:-17%;background-image:url('hub-smoke-4.webp');animation-name:hub-smoke-br;animation-duration:41s;animation-delay:-30s;}
+body[data-hub-motion=running] .hub-smoke-field i{animation-play-state:running;}
+@keyframes hub-smoke-tl{0%{transform:translate(-9%,-10%) rotate(18deg) scale(1.05);opacity:.38}100%{transform:translate(34%,28%) rotate(5deg) scale(1.3);opacity:.78}}
+@keyframes hub-smoke-tr{0%{transform:translate(12%,-8%) rotate(-18deg) scale(1.1);opacity:.34}100%{transform:translate(-34%,25%) rotate(-5deg) scale(1.35);opacity:.73}}
+@keyframes hub-smoke-bl{0%{transform:translate(-11%,16%) rotate(-9deg) scale(1.04);opacity:.45}100%{transform:translate(35%,-30%) rotate(9deg) scale(1.4);opacity:.86}}
+@keyframes hub-smoke-br{0%{transform:translate(12%,12%) rotate(12deg) scale(1.1);opacity:.40}100%{transform:translate(-31%,-28%) rotate(-8deg) scale(1.38);opacity:.79}}
+@media(prefers-reduced-motion:reduce){.hub-smoke-field i{animation:none!important;opacity:.28;}}
+.ourapp-master-button.oa-gold {--oa-ring:#ffe4a0;}
+.ourapp-master-button.oa-gold .oa-well {background:radial-gradient(circle,#3c321b,#14120d 66%,#b48b38 71%,#18130b 79%);box-shadow:inset 0 3px 6px #000b,0 0 9px #c2984055;}
+.ourapp-master-button.oa-gold .oa-face {background:radial-gradient(ellipse at 38% 12%,#4b4537,#22221f 40%,#090a0d 82%);border-color:#ad8742;border-top-color:#ffe8a0;box-shadow:inset 0 1px 2px #e8ba5b77,0 3px 0 #654b20,0 5px 0 #302416,-3px 9px 10px #000b;}
+.ourapp-master-button.oa-gold .oa-face::before {border-color:#d6aa514d;}
+.ourapp-master-button.oa-gold .oa-face::after {border-color:#ffdc84;box-shadow:0 0 7px #ffcf6188,inset 0 0 5px #ffcf6155;}
+html body .ourapp-master-button.oa-gold .oa-label {background:#241c10;color:#ffe4a0;}
+@media (hover:hover) and (pointer:fine) {.ourapp-master-button.oa-gold:hover .oa-face {box-shadow:inset 0 1px 2px #ffe4a099,0 5px 0 #654b20,0 8px 0 #302416,-5px 15px 15px #000b;}.ourapp-master-button.oa-gold:hover .oa-face::after{border-color:#fff2c2;box-shadow:0 0 12px #ffd575,inset 0 0 8px #ffd575;}}
+.ourapp-master-button.oa-gold:is(:active,[data-oa-pressed]) .oa-face{box-shadow:inset 0 3px 5px #0009,0 1px 0 #654b20,0 2px 3px #0008;}
+
+.ourapp-master-button.oa-gold .oa-face::after{animation:hub-gold-breathe 3.8s ease-in-out infinite;}
+@keyframes hub-gold-breathe{50%{box-shadow:0 0 15px #ffd575,inset 0 0 9px #ffd575;}}
+@media(prefers-reduced-motion:reduce){.ourapp-master-button.oa-gold .oa-face::after{animation:none;}}
