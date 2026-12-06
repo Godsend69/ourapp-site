@@ -160,7 +160,21 @@
 <link href="assets/ourapp-blue-variant.css" rel="stylesheet"/>
 <link href="assets/ourapp-fluid.css" rel="stylesheet"/>
 <script defer="" src="assets/ourapp-activation.js"></script>
-</link><link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script></head>
+</link><link href="assets/ourapp-cosmic.css" rel="stylesheet"/><link href="assets/light-hub-atmosphere.css" rel="stylesheet"/><script defer="" src="assets/light-hub-atmosphere.js"></script><style>
+.ourapp-master-button.oa-gold {--oa-ring:#ffe4a0;}
+.ourapp-master-button.oa-gold .oa-well {background:radial-gradient(circle,#3c321b,#14120d 66%,#b48b38 71%,#18130b 79%);box-shadow:inset 0 3px 6px #000b,0 0 9px #c2984055;}
+.ourapp-master-button.oa-gold .oa-face {background:radial-gradient(ellipse at 38% 12%,#4b4537,#22221f 40%,#090a0d 82%);border-color:#ad8742;border-top-color:#ffe8a0;box-shadow:inset 0 1px 2px #e8ba5b77,0 3px 0 #654b20,0 5px 0 #302416,-3px 9px 10px #000b;}
+.ourapp-master-button.oa-gold .oa-face::before {border-color:#d6aa514d;}
+.ourapp-master-button.oa-gold .oa-face::after {border-color:#ffdc84;box-shadow:0 0 7px #ffcf6188,inset 0 0 5px #ffcf6155;}
+html body .ourapp-master-button.oa-gold .oa-label {background:#241c10;color:#ffe4a0;}
+@media (hover:hover) and (pointer:fine) {.ourapp-master-button.oa-gold:hover .oa-face {box-shadow:inset 0 1px 2px #ffe4a099,0 5px 0 #654b20,0 8px 0 #302416,-5px 15px 15px #000b;}.ourapp-master-button.oa-gold:hover .oa-face::after{border-color:#fff2c2;box-shadow:0 0 12px #ffd575,inset 0 0 8px #ffd575;}}
+.ourapp-master-button.oa-gold:is(:active,[data-oa-pressed]) .oa-face{box-shadow:inset 0 3px 5px #0009,0 1px 0 #654b20,0 2px 3px #0008;}
+
+.ourapp-master-button.oa-gold .oa-face::after{animation:hub-gold-breathe 3.8s ease-in-out infinite;}
+@keyframes hub-gold-breathe{50%{box-shadow:0 0 15px #ffd575,inset 0 0 9px #ffd575;}}
+@media(prefers-reduced-motion:reduce){.ourapp-master-button.oa-gold .oa-face::after{animation:none;}}
+</style>
+</head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden light-hub-page" data-hub-mode="ambient" data-hub-motion="paused"><div aria-hidden="true" class="hub-atmosphere hub-terrace"><video aria-hidden="true" id="hub-video" loop="" muted="" playsinline="" poster="assets/terrace-poster.webp" preload="metadata" src="assets/cosmic-mist-loop.mp4" tabindex="-1"></video></div>
 <!-- CONTENT -->
 <nav class="bg-white shadow p-4 flex gap-6 items-center main-content-z oa-nav-layout">
@@ -223,6 +237,11 @@
 <a class="ourapp-master-button" href="sovereign-compass/index.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">SOVEREIGN COMPASS</span></a>
 <a class="ourapp-master-button" href="https://lightinthedarksolutions.com/mission.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">MISSION / PHILOSOPHY</span></a>
 <a class="ourapp-master-button" href="contact.html"><span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span><span class="oa-label">CONTACT / CONNECT</span></a>
+
+<a class="ourapp-master-button oa-gold" href="https://theguardiansofthedeep.com/static/SENTINELS_OF_FATE.html" target="_blank" rel="noopener noreferrer" title="The Sentinels of Fate">
+<span aria-hidden="true" class="oa-well"><span class="oa-face"></span></span>
+<span class="oa-label">SENTINELS OF FATE</span>
+</a>
 </section>
 </div>
 <!-- Example FAQ with like/comment -->
